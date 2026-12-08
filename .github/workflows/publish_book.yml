@@ -1,0 +1,34 @@
+name: Publish book
+
+# Deploys to a Cloudflare Pages project named after the guide. scverse.org routes
+# scverse.org/guides/GUIDE_SLUG to it, so the book is built with that base path.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - run: |
+          pip install uv
+          uv pip install --system "jupyter-book==2.1.7" jupytext beautifulsoup4
+
+      - run: make dropdown
+
+      - run: make build
+        env:
+          BASE_URL: /guides/GUIDE_SLUG
+
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy jupyter-book/_build/html --project-name=GUIDE_SLUG --branch=main

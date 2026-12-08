@@ -1,0 +1,53 @@
+version: 1
+project:
+  title: GUIDE_TITLE
+  authors:
+    - name: GUIDE_TITLE contributors
+  github: scverse/GUIDE_SLUG
+  plugins:
+    - ../scripts/myst/open_dropdowns.mjs
+  settings:
+    output_matplotlib_strings: remove
+  references:
+    python:
+      url: https://docs.python.org/3
+    numpy:
+      url: https://numpy.org/doc/stable
+    pandas:
+      url: https://pandas.pydata.org/docs
+    anndata:
+      url: https://anndata.readthedocs.io/en/stable
+    spatialdata:
+      url: https://spatialdata.scverse.org/en/stable
+    scanpy:
+      url: https://scanpy.readthedocs.io/en/stable
+    lamindb:
+      url: https://docs.lamin.ai
+      kind: intersphinx
+  exclude:
+    - _build
+    - .DS_Store
+    - "**.ipynb_checkpoints"
+    - README.md
+  # Add each chapter's .bib file here.
+  bibliography:
+    - template/template.bib
+  exports:
+    - format: pdf
+      template: _templates/pdf
+      toc: _build/pdf_toc.yml
+      output: exports/book.pdf
+  # Chapter URLs follow file paths. Move chapters by editing this list, never by moving files.
+  toc:
+    - file: intro/intro.md
+    - title: Example section
+      children:
+        - file: template/template.ipynb
+    - title: Appendix
+      children:
+        - file: glossary.md
+site:
+  options:
+    folders: true
+    style: _static/custom.css
+  template: book-theme

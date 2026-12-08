@@ -22,7 +22,7 @@ It is the scaffold of [single-cell best practices](https://github.com/theislab/s
 2. Replace the placeholders:
 
    ```bash
-   grep -rlI GUIDE_ . --exclude-dir=.git | xargs sed -i '' \
+   grep -rlI GUIDE_ . --exclude-dir=.git --exclude=README.md | xargs sed -i '' \
      -e 's/GUIDE_SLUG/phenomics-best-practices/g' \
      -e 's/GUIDE_TITLE/Phenomics best practices/g' \
      -e 's/GUIDE_TOPIC/image-based profiling/g'

@@ -7,7 +7,7 @@ project:
     content: CC-BY-4.0
     code: Apache-2.0
   plugins:
-    - https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.2/scripts/myst/open_dropdowns.mjs
+    - https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.3/scripts/myst/open_dropdowns.mjs
   settings:
     output_matplotlib_strings: remove
   references:
@@ -30,10 +30,10 @@ site:
   template: book-theme
   options:
     folders: true
-    logo: https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.2/brand/logo-light.svg
-    logo_dark: https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.2/brand/logo-dark.svg
+    logo: https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.3/brand/logo-light.svg
+    logo_dark: https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.3/brand/logo-dark.svg
     logo_url: https://scverse.org
-    favicon: https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.2/brand/favicon.svg
+    favicon: https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.3/brand/favicon.svg
   parts:
     footer: |
       A best-practices guide of [scverse](https://scverse.org), the community for foundational tools for omics data in the life sciences.

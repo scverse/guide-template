@@ -16,4 +16,4 @@ concurrency:
   group: publish-${{ github.event.pull_request.number || 'main' }}
 jobs:
   publish:
-    uses: scverse/guide-template/.github/workflows/_publish.yml@v0.1.0
+    uses: scverse/guide-template/.github/workflows/_publish.yml@v0.1.1

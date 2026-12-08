@@ -26,7 +26,7 @@ jobs:
 
   build:
     needs: vars
-    uses: scverse/guide-template/.github/workflows/_build.yml@v0.1.0
+    uses: scverse/guide-template/.github/workflows/_build.yml@v0.1.1
     permissions:
       contents: write
     with:

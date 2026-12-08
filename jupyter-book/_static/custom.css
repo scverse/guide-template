@@ -1,5 +1,5 @@
 /* scverse brand, shared by every guide. Use the same tag as in myst.yml. */
-@import url("https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.0/brand/scverse.css");
+@import url("https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.1/brand/scverse.css");
 
 /* Guide accent. Copy one preset from below; they match scverse/event-template. */
 :root {

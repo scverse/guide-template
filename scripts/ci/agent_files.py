@@ -28,7 +28,9 @@ from urllib.parse import urlparse
 import yaml
 
 MIN_ALT_WORDS = 5
-SKIP_INCLUDES = "_static/default_text"  # boilerplate setup instructions in the HTML dropdowns
+SKIP_INCLUDES = (
+    "_static/default_text"  # boilerplate setup instructions in the HTML dropdowns
+)
 
 
 class Page:
@@ -81,7 +83,9 @@ class Page:
             return url
         path, _, anchor = url.partition("#")
         if not path.startswith("/"):  # a source file, relative to this page's source
-            source = posixpath.normpath(posixpath.join(posixpath.dirname(self.location), path))
+            source = posixpath.normpath(
+                posixpath.join(posixpath.dirname(self.location), path)
+            )
             return self.md_url(source) or f"{self.site}/{source}"
         return self.md_url(path) or self.asset(path)
 
@@ -98,8 +102,12 @@ class Page:
     def image(self, n: dict, label: str = "") -> str:
         alt = (n.get("alt") or "").strip()
         if len(alt.split()) < MIN_ALT_WORDS:
-            self.missing_alt.append(label or n.get("urlSource") or n.get("url", "image"))
-        return f"![{alt or 'Image without a description'}]({self.asset(n.get('url', ''))})"
+            self.missing_alt.append(
+                label or n.get("urlSource") or n.get("url", "image")
+            )
+        return (
+            f"![{alt or 'Image without a description'}]({self.asset(n.get('url', ''))})"
+        )
 
     # blocks -----------------------------------------------------------------
     def blocks(self, nodes, indent: str = "") -> str:
@@ -112,7 +120,11 @@ class Page:
             card = n.get("type") == "card"
             text += ("\n" if card and prev_card else "\n\n" if text else "") + b
             prev_card = card
-        return "\n".join(indent + line if line else line for line in text.split("\n")) if indent else text
+        return (
+            "\n".join(indent + line if line else line for line in text.split("\n"))
+            if indent
+            else text
+        )
 
     def block(self, n: dict) -> str:
         t = n.get("type")
@@ -135,20 +147,34 @@ class Page:
             items = []
             for i, item in enumerate(kids or []):
                 marker = f"{n.get('start', 1) + i}." if n.get("ordered") else "-"
-                body = self.blocks(item.get("children"), indent=" " * (len(marker) + 1)).lstrip()
+                body = self.blocks(
+                    item.get("children"), indent=" " * (len(marker) + 1)
+                ).lstrip()
                 items.append(f"{marker} {body}")
             return "\n".join(items)
         if t == "table":
-            rows = [[self.inline(c.get("children")).replace("|", "\\|") for c in r.get("children", [])] for r in kids]
+            rows = [
+                [
+                    self.inline(c.get("children")).replace("|", "\\|")
+                    for c in r.get("children", [])
+                ]
+                for r in kids
+            ]
             if not rows:
                 return ""
             head = "| " + " | ".join(rows[0]) + " |\n|" + " --- |" * len(rows[0])
             return head + "".join("\n| " + " | ".join(r) + " |" for r in rows[1:])
         if t == "admonition":
-            title_node = next((c for c in kids if c.get("type") == "admonitionTitle"), None)
+            title_node = next(
+                (c for c in kids if c.get("type") == "admonitionTitle"), None
+            )
             kind = (n.get("kind") or "note").capitalize()
             title = self.inline(title_node.get("children")) if title_node else ""
-            head = f"**{kind}: {title}**" if title and title.lower() != kind.lower() else f"**{kind}**"
+            head = (
+                f"**{kind}: {title}**"
+                if title and title.lower() != kind.lower()
+                else f"**{kind}**"
+            )
             body = self.blocks([c for c in kids if c is not title_node])
             return self.quote(f"{head}\n\n{body}")
         if t == "details":
@@ -156,7 +182,11 @@ class Page:
             body = self.blocks([c for c in kids if c is not summary])
             if not body.strip():
                 return ""
-            return f"**{self.inline(summary.get('children'))}**\n\n{body}" if summary else body
+            return (
+                f"**{self.inline(summary.get('children'))}**\n\n{body}"
+                if summary
+                else body
+            )
         if t == "include":
             return "" if SKIP_INCLUDES in n.get("file", "") else self.blocks(kids)
         if t == "card":
@@ -193,15 +223,23 @@ class Page:
         kids = n.get("children") or []
         number = n.get("enumerator")
         label = f"Figure {number}" if number else "Figure"
-        caption = next((c for c in kids if c.get("type") in ("caption", "legend")), None)
+        caption = next(
+            (c for c in kids if c.get("type") in ("caption", "legend")), None
+        )
         cap = self.blocks(caption.get("children")) if caption else ""
         parts = [f"**{label}.**"]
         for c in kids:
             if c.get("type") == "image":
                 alt = (c.get("alt") or "").strip()
                 link = self.image(c, label)
-                parts.append(link.replace(f"![{alt}]", f"![{label}]", 1) if alt else link)
-                parts.append(f"Image description: {alt}" if alt else "Image description: missing.")
+                parts.append(
+                    link.replace(f"![{alt}]", f"![{label}]", 1) if alt else link
+                )
+                parts.append(
+                    f"Image description: {alt}"
+                    if alt
+                    else "Image description: missing."
+                )
             elif c is not caption:
                 parts.append(self.block(c))
         if cap:
@@ -217,7 +255,10 @@ class Page:
             if mime.startswith("image/"):
                 self.figures += 1
                 url = val.get("path") or val.get("url") or ""
-                return self.image({"url": url, "alt": (jd.get("metadata") or {}).get("alt", "")}, "image output")
+                return self.image(
+                    {"url": url, "alt": (jd.get("metadata") or {}).get("alt", "")},
+                    "image output",
+                )
         text = (data.get("text/plain") or {}).get("content", "")
         return f"```text\n{text.strip()}\n```" if text.strip() else ""
 
@@ -259,7 +300,10 @@ def main(html_dir: Path, book_dir: Path, site_url: str) -> int:
         if ref.get("kind") == "page":
             data = json.loads((html_dir / ref["data"].lstrip("/")).read_text())
             pages[data["location"].lstrip("/")] = (ref["url"], data)
-    url_to_md = {url: f"{site}/" + ("index.md" if url == "/" else url.strip("/") + ".md") for url, _ in pages.values()}
+    url_to_md = {
+        url: f"{site}/" + ("index.md" if url == "/" else url.strip("/") + ".md")
+        for url, _ in pages.values()
+    }
 
     file_to_md = {f: url_to_md[u] for f, (u, _) in pages.items()}
 
@@ -269,7 +313,11 @@ def main(html_dir: Path, book_dir: Path, site_url: str) -> int:
 
     entries = toc_entries(config.get("toc", []))
     parents = {f: p for f, _, p in entries if f}
-    titles = {f: pages[f][1]["frontmatter"].get("title", t) for f, t, _ in entries if f in pages}
+    titles = {
+        f: pages[f][1]["frontmatter"].get("title", t)
+        for f, t, _ in entries
+        if f in pages
+    }
 
     def describe(f: str) -> str:
         fm = pages[f][1]["frontmatter"]
@@ -292,7 +340,9 @@ def main(html_dir: Path, book_dir: Path, site_url: str) -> int:
             if p in pages:
                 crumbs.insert(1, f"[{titles[p]}]({url_to_md[pages[p][0]]})")
             p = parents.get(p)
-        authors = ", ".join(a.get("name", "") for a in data["frontmatter"].get("authors", []))
+        authors = ", ".join(
+            a.get("name", "") for a in data["frontmatter"].get("authors", [])
+        )
         header = [f"<!-- {site}{'' if url == '/' else url} -->"]
         if crumbs:
             header.append("You are here: " + " › ".join(crumbs) + f" › {title}")
@@ -304,17 +354,31 @@ def main(html_dir: Path, book_dir: Path, site_url: str) -> int:
         if children:
             sections.append(
                 "## Pages in this section\n\n"
-                + "\n".join(f"- [{titles[c]}]({url_to_md[pages[c][0]]})" + (f": {describe(c)}" if describe(c) else "") for c in children)
+                + "\n".join(
+                    f"- [{titles[c]}]({url_to_md[pages[c][0]]})"
+                    + (f": {describe(c)}" if describe(c) else "")
+                    for c in children
+                )
             )
         refs = page.references()
         if refs:
             sections.append(refs)
         nav = (data.get("footer") or {}).get("navigation") or {}
-        links = [f"{k.capitalize()}: [{v['title']}]({md_url(v['url']) or site + v['url']})" for k, v in nav.items() if v]
+        links = [
+            f"{k.capitalize()}: [{v['title']}]({md_url(v['url']) or site + v['url']})"
+            for k, v in nav.items()
+            if v
+        ]
         if links:
             sections.append("\n".join(links))
 
-        md = "\n".join(header) + "\n\n" + body.strip() + ("\n\n" + "\n\n".join(sections) if sections else "") + "\n"
+        md = (
+            "\n".join(header)
+            + "\n\n"
+            + body.strip()
+            + ("\n\n" + "\n\n".join(sections) if sections else "")
+            + "\n"
+        )
         out = html_dir / url_to_md[url][len(site) + 1 :]
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(md)
@@ -328,7 +392,14 @@ def main(html_dir: Path, book_dir: Path, site_url: str) -> int:
                 recommendations.append({**rec, "chapter": title, "url": site + url})
 
     # llms.txt: the entry point, by part, with one line per page
-    index = [f"# {book}", "", f"> {config.get('description', '')}", "", f"Start here: [{titles.get(entries[0][0], book)}]({url_to_md['/']})", ""]
+    index = [
+        f"# {book}",
+        "",
+        f"> {config.get('description', '')}",
+        "",
+        f"Start here: [{titles.get(entries[0][0], book)}]({url_to_md['/']})",
+        "",
+    ]
     part = object()
     for f, t, par in entries:
         if f == entries[0][0]:
@@ -342,34 +413,95 @@ def main(html_dir: Path, book_dir: Path, site_url: str) -> int:
         if par is None and part is not None:
             index += ["", f"## {titles[f]}", ""]
             part = None
-        index.append(f"- [{titles[f]}]({url_to_md[pages[f][0]]})" + (f": {describe(f)}" if describe(f) else ""))
+        index.append(
+            f"- [{titles[f]}]({url_to_md[pages[f][0]]})"
+            + (f": {describe(f)}" if describe(f) else "")
+        )
     index += ["", "## Optional", "", f"- [All pages in one file]({site}/llms-full.txt)"]
     if recommendations:
-        index.append(f"- [Recommended method per analysis step, with evidence]({site}/recommendations.json)")
-    (html_dir / "llms.txt").write_text(re.sub(r"\n{3,}", "\n\n", "\n".join(index)) + "\n")
-    (html_dir / "llms-full.txt").write_text("\n\n---\n\n".join(md for *_, md in rendered))
-    (html_dir / "recommendations.json").write_text(
-        json.dumps({"guide": book, "url": site, "recommendations": recommendations}, indent=2) + "\n"
+        index.append(
+            f"- [Recommended method per analysis step, with evidence]({site}/recommendations.json)"
+        )
+    (html_dir / "llms.txt").write_text(
+        re.sub(r"\n{3,}", "\n\n", "\n".join(index)) + "\n"
     )
-    print(f"wrote {len(rendered)} .md pages ({n_fig} figures), llms.txt, llms-full.txt, {len(recommendations)} recommendations")
+    (html_dir / "llms-full.txt").write_text(
+        "\n\n---\n\n".join(md for *_, md in rendered)
+    )
+    (html_dir / "recommendations.json").write_text(
+        json.dumps(
+            {"guide": book, "url": site, "recommendations": recommendations}, indent=2
+        )
+        + "\n"
+    )
+    print(
+        f"wrote {len(rendered)} .md pages ({n_fig} figures), llms.txt, llms-full.txt, {len(recommendations)} recommendations"
+    )
     if failures:
-        print(f"\nFigures need a description of at least {MIN_ALT_WORDS} words (`:alt:` on the figure):")
+        print(
+            f"\nFigures need a description of at least {MIN_ALT_WORDS} words (`:alt:` on the figure):"
+        )
         print("\n".join(f"  {x}" for x in failures))
         return 1
     return 0
 
 
 def demo() -> None:
-    links = {"/b": "https://example.org/guide/b.md", "sec/c.ipynb": "https://example.org/guide/sec/c.md"}
-    page = Page("/a", {"location": "/sec/a.ipynb"}, "https://example.org/guide", links.get)
+    links = {
+        "/b": "https://example.org/guide/b.md",
+        "sec/c.ipynb": "https://example.org/guide/sec/c.md",
+    }
+    page = Page(
+        "/a", {"location": "/sec/a.ipynb"}, "https://example.org/guide", links.get
+    )
     tree = [
-        {"type": "heading", "depth": 2, "children": [{"type": "text", "value": "Methods"}]},
-        {"type": "paragraph", "children": [{"type": "text", "value": "See "},
-            {"type": "crossReference", "url": "/b", "children": [{"type": "text", "value": "B"}]}]},
-        {"type": "paragraph", "children": [{"type": "link", "url": "c.ipynb", "children": [{"type": "text", "value": "C"}]}]},
-        {"type": "container", "kind": "figure", "enumerator": "1", "children": [
-            {"type": "image", "url": "/_public/f.png", "alt": "Bar chart of cell counts per well, one bar per plate"},
-            {"type": "caption", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "Counts."}]}]}]},
+        {
+            "type": "heading",
+            "depth": 2,
+            "children": [{"type": "text", "value": "Methods"}],
+        },
+        {
+            "type": "paragraph",
+            "children": [
+                {"type": "text", "value": "See "},
+                {
+                    "type": "crossReference",
+                    "url": "/b",
+                    "children": [{"type": "text", "value": "B"}],
+                },
+            ],
+        },
+        {
+            "type": "paragraph",
+            "children": [
+                {
+                    "type": "link",
+                    "url": "c.ipynb",
+                    "children": [{"type": "text", "value": "C"}],
+                }
+            ],
+        },
+        {
+            "type": "container",
+            "kind": "figure",
+            "enumerator": "1",
+            "children": [
+                {
+                    "type": "image",
+                    "url": "/_public/f.png",
+                    "alt": "Bar chart of cell counts per well, one bar per plate",
+                },
+                {
+                    "type": "caption",
+                    "children": [
+                        {
+                            "type": "paragraph",
+                            "children": [{"type": "text", "value": "Counts."}],
+                        }
+                    ],
+                },
+            ],
+        },
         {"type": "image", "url": "/_public/g.png", "alt": "a plot"},
     ]
     md = page.blocks(tree)

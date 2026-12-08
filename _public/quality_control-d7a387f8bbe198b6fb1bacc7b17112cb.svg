@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
+  <!-- Transparent with mid-grey lines, so it reads on light and dark pages. -->
+  <rect x="1" y="1" width="798" height="358" rx="6" fill="none" stroke="#8a93a3" stroke-width="2" stroke-dasharray="10 6"/>
+  <line x1="1" y1="1" x2="799" y2="359" stroke="#8a93a3" stroke-opacity="0.35" stroke-width="1.5"/>
+  <line x1="799" y1="1" x2="1" y2="359" stroke="#8a93a3" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" fill="#8a93a3">Figure placeholder: Quality control</text>
+</svg>

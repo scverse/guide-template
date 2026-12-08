@@ -1,0 +1,26 @@
+# scverse brand and shared MyST config for guide books.
+# Every guide extends this file from a pinned tag of scverse/guide-template.
+version: 1
+project:
+  settings:
+    output_matplotlib_strings: remove
+  references:
+    python:
+      url: https://docs.python.org/3
+    numpy:
+      url: https://numpy.org/doc/stable
+    pandas:
+      url: https://pandas.pydata.org/docs
+    anndata:
+      url: https://anndata.readthedocs.io/en/stable
+    spatialdata:
+      url: https://spatialdata.scverse.org/en/stable
+    scanpy:
+      url: https://scanpy.readthedocs.io/en/stable
+    lamindb:
+      url: https://docs.lamin.ai
+      kind: intersphinx
+site:
+  template: book-theme
+  options:
+    folders: true

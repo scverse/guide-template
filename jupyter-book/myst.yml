@@ -1,29 +1,16 @@
 version: 1
+# scverse brand and shared config. Pin a tag of scverse/guide-template instead of @main once one exists.
+extends:
+  - https://cdn.jsdelivr.net/gh/scverse/guide-template@main/brand/scverse.yml
 project:
+  # ── Guide identity: the only settings a new guide changes (plus the accent in _static/custom.css) ──
   title: GUIDE_TITLE
   authors:
     - name: GUIDE_TITLE contributors
   github: scverse/GUIDE_SLUG
+  # ───────────────────────────────────────────────────────────────────────────────────────────────────
   plugins:
     - ../scripts/myst/open_dropdowns.mjs
-  settings:
-    output_matplotlib_strings: remove
-  references:
-    python:
-      url: https://docs.python.org/3
-    numpy:
-      url: https://numpy.org/doc/stable
-    pandas:
-      url: https://pandas.pydata.org/docs
-    anndata:
-      url: https://anndata.readthedocs.io/en/stable
-    spatialdata:
-      url: https://spatialdata.scverse.org/en/stable
-    scanpy:
-      url: https://scanpy.readthedocs.io/en/stable
-    lamindb:
-      url: https://docs.lamin.ai
-      kind: intersphinx
   exclude:
     - _build
     - .DS_Store
@@ -48,6 +35,5 @@ project:
         - file: glossary.md
 site:
   options:
-    folders: true
+    logo: _static/logo.svg
     style: _static/custom.css
-  template: book-theme

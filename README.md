@@ -12,7 +12,7 @@ It is the scaffold of [single-cell best practices](https://github.com/theislab/s
   - `build_book.yml` builds the HTML and the PDF on every pull request, and attaches the PDF to each release.
   - `build_environments.yml` checks that every chapter environment resolves.
   - `execute_chapters.yml` runs the chapters in folders a pull request touches, runs every chapter weekly, and opens an issue when the weekly run fails.
-  - `publish_book.yml` deploys each release to Cloudflare Pages under `scverse.org/guides/GUIDE_SLUG`.
+  - `publish_book.yml` deploys to GitHub Pages on every push to `main`, like `scverse/event-template`.
   - `pre_commit.yml` runs ruff and prettier.
 - `CONTRIBUTING.md` with the chapter structure, style rules and LaminDB instructions.
 
@@ -29,8 +29,21 @@ It is the scaffold of [single-cell best practices](https://github.com/theislab/s
    ```
 
 3. Create a LaminDB instance with the same name (`scverse/<slug>`) for the book's datasets.
-4. Add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for publishing, and `LAMIN_API_KEY` if chapters need to log in to LaminDB.
+4. Turn on GitHub Pages with the source "GitHub Actions", and add the secret `LAMIN_API_KEY` if chapters need to log in to LaminDB.
 5. Copy `jupyter-book/template/` into a section folder for each chapter, and add the chapter and its `.bib` file to `jupyter-book/myst.yml`.
+
+## What a guide changes, and what it inherits
+
+A guide changes three things, as in `scverse/event-template`:
+
+- Its identity in the marked block at the top of `jupyter-book/myst.yml`: title, authors and repository.
+- Its accent colour in `jupyter-book/_static/custom.css`: copy one of the four presets (default blue, morphology orange, spatial teal, single-cell pink).
+- Its logo in `jupyter-book/_static/logo.svg`, if it has its own.
+
+Everything else comes from `brand/` in this repository, as with `scverse/scverse-doc` for package docs.
+`brand/scverse.yml` holds the shared MyST config (theme, cross-references to the scverse docs), and each guide inherits it through `extends`.
+`brand/scverse.css` holds the scverse colours and font, which are copied from `scverse-doc`'s brand tokens, plus the book styling from single-cell best practices.
+Guides load both from a pinned tag of this repository through jsDelivr, so a brand fix reaches every guide when it moves to the new tag.
 
 ## Build locally
 

@@ -1,14 +1,25 @@
 name: Publish book
 
-# Deploys to a Cloudflare Pages project named after the guide. scverse.org routes
-# scverse.org/guides/GUIDE_SLUG to it, so the book is built with that base path.
+# Deploys to GitHub Pages, like scverse/event-template. The book is served under the
+# repository name (scverse.github.io/<repo>/), so it is built with that base path.
 on:
+  push:
+    branches: [main]
   release:
     types: [published]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -25,10 +36,18 @@ jobs:
 
       - run: make build
         env:
-          BASE_URL: /guides/GUIDE_SLUG
+          BASE_URL: /${{ github.event.repository.name }}
 
-      - uses: cloudflare/wrangler-action@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy jupyter-book/_build/html --project-name=GUIDE_SLUG --branch=main
+          path: jupyter-book/_build/html
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

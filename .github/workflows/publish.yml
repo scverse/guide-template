@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  pages: read
 concurrency:
   group: publish-${{ github.event.pull_request.number || 'main' }}
 jobs:

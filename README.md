@@ -28,6 +28,17 @@ Guides load the brand through jsDelivr and the workflows through GitHub, both fr
 - `publish.yml` builds the site on every push to `main` and publishes it to the `gh-pages` branch at `scverse.org/<repository>/`. Pull requests from this repository get a preview under `_preview/<number>/` and a comment with the link; the preview is removed when the pull request closes. Releases also build the PDF and attach it to the release.
 - `weekly.yml` executes every chapter and checks external links every Monday, and opens an issue when either fails.
 
+## Agent-readable output
+
+Every build also publishes, next to the HTML:
+
+- `<page>.md` for every page: breadcrumbs, the content as Markdown, links to the pages below it and previous/next links, all pointing to other `.md` files, so an agent can move through the guide without HTML. Figures come with their full description and caption.
+- `llms.txt`: the entry point, listing every page by part with its one-line `description`.
+- `llms-full.txt`: every page in one file.
+- `recommendations.json`: the recommended method per analysis step, with its evidence, from each chapter's `<chapter>_recommendations.yml`.
+
+`scripts/ci/agent_files.py` builds them from MyST's resolved page data. The build fails when a figure has no description. MyST has no built-in for this yet ([jupyter-book/mystmd#1647](https://github.com/jupyter-book/mystmd/issues/1647)); this script can move upstream once it does.
+
 ## Start a new guide
 
 1. Click "Use this template" and create the repository in the scverse org, for example `scverse/phenomics-best-practices`.

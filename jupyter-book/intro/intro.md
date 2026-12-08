@@ -16,12 +16,12 @@ Each chapter recommends one method for an analysis step, states the evidence beh
 ::::{grid} 1 1 2 2
 
 :::{card} Preprocessing
-:link: preprocessing/index.md
+:link: ../preprocessing/index.md
 Quality control and normalization: from raw profiles to data you can compare.
 :::
 
 :::{card} Downstream analysis
-:link: analysis/hit_calling.ipynb
+:link: ../analysis/hit_calling.ipynb
 Hit calling: which perturbations change the phenotype.
 :::
 
@@ -34,4 +34,4 @@ For single-cell basics and the scverse data structures, this guide links to [sin
 
 ## Contribute
 
-The guide is written in the open on [GitHub](https://github.com/scverse/GUIDE_SLUG). Start from the [chapter template](template/template.ipynb), and discuss ideas on the [scverse Zulip](https://scverse.zulipchat.com).
+The guide is written in the open on [GitHub](https://github.com/scverse/GUIDE_SLUG). Start from the [chapter template](../template/template.ipynb), and discuss ideas on the [scverse Zulip](https://scverse.zulipchat.com).

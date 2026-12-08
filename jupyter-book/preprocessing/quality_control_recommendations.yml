@@ -1,0 +1,7 @@
+# One entry per analysis step. Collected into recommendations.json for agents.
+# evidence: independent benchmark | method authors' evaluation | community practice
+- step: Quality control
+  method: Lorem QC
+  evidence: independent benchmark
+  alternatives: [Ipsum filter, Dolor threshold]
+  tools: [mantispy]

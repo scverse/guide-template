@@ -5,6 +5,8 @@ extends:
 project:
   # ── Guide identity: the only settings a new guide changes (plus the accent in _static/custom.css) ──
   title: GUIDE_TITLE
+  # One sentence; used in search results and as the summary in llms.txt.
+  description: Best practices for GUIDE_TOPIC analysis with the scverse ecosystem, with one recommended method per analysis step.
   # Everyone who writes or reviews a chapter, defined once. Chapters list them by id.
   contributors:
     - id: lorem-ipsum

@@ -1,0 +1,8 @@
+# One entry per analysis step this chapter recommends a method for.
+# CI collects these into recommendations.json, which agents read.
+# evidence: independent benchmark | method authors' evaluation | community practice
+- step: Example step
+  method: Example method
+  evidence: community practice
+  alternatives: [Other method]
+  tools: [scanpy]

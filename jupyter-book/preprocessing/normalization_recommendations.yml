@@ -1,0 +1,5 @@
+- step: Normalization
+  method: Sit scaling
+  evidence: independent benchmark
+  alternatives: [Amet transform]
+  tools: [mantispy]

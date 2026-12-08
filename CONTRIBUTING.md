@@ -159,6 +159,14 @@ In addition, each chapter should conclude with a few questions that reinforce th
 [Below](#create-custom-quizzes-and-flashcards) you will find instructions on how to create quizzes and flashcards in our custom format.
 We’ve also prepared a chapter [template](/jupyter-book/template/template.ipynb) with which you can quickly and effectively create a chapter for our book.
 
+### What agents read
+
+Every page is also published as Markdown (`<page>.md`), listed in `llms.txt` with a one-line summary, so AI assistants can read the guide without the HTML. CI builds these files from the rendered pages, and three things in your chapter feed them:
+
+- A `description:` in the notebook frontmatter: one sentence on what the chapter answers. It is the summary next to your chapter in `llms.txt` and in search results.
+- A `<chapter>_recommendations.yml` next to the notebook, with one entry per analysis step: `step`, `method`, `evidence` (independent benchmark, method authors' evaluation or community practice), `alternatives` and `tools`. CI collects these into `recommendations.json`. Keep it in sync with the recommendation box in the text.
+- An `:alt:` on every figure that says what the figure shows and what the reader should take from it, written for someone who cannot see it. Screen readers and agents both rely on it. The build fails when a figure has no description or one shorter than five words. For a plot your code makes, give the code cell a label (`#| label: qc-violin`) and show it with `{figure} #qc-violin` plus `:alt:`.
+
 ### Helpful links
 
 - [Jupyter Book documentation](https://jupyterbook.org)

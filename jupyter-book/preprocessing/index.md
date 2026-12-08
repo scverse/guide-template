@@ -1,3 +1,7 @@
+---
+description: From raw profiles to data you can compare, in two steps.
+---
+
 # Preprocessing
 
 <!-- END DROPDOWNS -->

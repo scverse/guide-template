@@ -15,6 +15,10 @@ on:
         description: Attach the PDF to this release
         type: string
         default: ""
+      site_url:
+        description: Public URL of the site, e.g. https://scverse.org/phenomics-best-practices. Enables the .md pages and llms.txt.
+        type: string
+        default: ""
 
 jobs:
   html:
@@ -26,11 +30,15 @@ jobs:
           python-version: "3.14"
       - run: |
           pip install uv
-          uv pip install --system "jupyter-book==2.1.7" jupytext beautifulsoup4
+          uv pip install --system "jupyter-book==2.1.7" jupytext beautifulsoup4 pyyaml
       - run: make dropdown
       - run: make build
         env:
           BASE_URL: ${{ inputs.base_url }}
+      # .md version of every page, llms.txt, llms-full.txt and recommendations.json.
+      # Fails when a figure has no description.
+      - if: inputs.site_url != ''
+        run: python3 scripts/ci/agent_files.py jupyter-book/_build/html jupyter-book "${{ inputs.site_url }}"
       - uses: actions/upload-artifact@v7
         with:
           name: book-html

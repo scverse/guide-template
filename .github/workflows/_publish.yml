@@ -13,16 +13,21 @@ jobs:
     outputs:
       base_url: ${{ steps.v.outputs.base_url }}
       folder: ${{ steps.v.outputs.folder }}
+      site_url: ${{ steps.v.outputs.site_url }}
     steps:
       - id: v
         env:
           REPO: ${{ github.event.repository.name }}
           PR: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$PR" ]; then folder="_preview/$PR"; else folder="."; fi
           base="/$REPO"; [ "$folder" != "." ] && base="$base/$folder"
           echo "folder=$folder" >> "$GITHUB_OUTPUT"
           echo "base_url=$base" >> "$GITHUB_OUTPUT"
+          host=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null | sed -E 's#^https?://([^/]+).*#\1#' || true)
+          [ -n "$host" ] || host="${GITHUB_REPOSITORY_OWNER}.github.io"  # before Pages is set up
+          echo "site_url=https://$host$base" >> "$GITHUB_OUTPUT"
 
   build:
     needs: vars
@@ -33,6 +38,7 @@ jobs:
       base_url: ${{ needs.vars.outputs.base_url }}
       pdf: ${{ github.event_name == 'release' }}
       release_tag: ${{ github.event.release.tag_name }}
+      site_url: ${{ needs.vars.outputs.site_url }}
 
   deploy:
     needs: [vars, build]

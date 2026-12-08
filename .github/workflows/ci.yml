@@ -1,4 +1,4 @@
-# Lint, environments and chapter execution, from scverse/guide-template. Pin @main to a tag.
+# Lint, environments and chapter execution, from scverse/guide-template. Move to a newer tag of scverse/guide-template to pick up fixes.
 name: CI
 on:
   pull_request:
@@ -7,5 +7,5 @@ on:
     branches: [main]
 jobs:
   checks:
-    uses: scverse/guide-template/.github/workflows/_checks.yml@main
+    uses: scverse/guide-template/.github/workflows/_checks.yml@v0.1.0
     secrets: inherit

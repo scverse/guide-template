@@ -1,4 +1,4 @@
-# Weekly chapter run and external link check, from scverse/guide-template. Pin @main to a tag.
+# Weekly chapter run and external link check, from scverse/guide-template. Move to a newer tag of scverse/guide-template to pick up fixes.
 name: Weekly
 on:
   schedule:
@@ -11,5 +11,5 @@ jobs:
   weekly:
     # The template's own placeholder links (lamin.ai/scverse/GUIDE_SLUG) never resolve.
     if: github.repository != 'scverse/guide-template'
-    uses: scverse/guide-template/.github/workflows/_weekly.yml@main
+    uses: scverse/guide-template/.github/workflows/_weekly.yml@v0.1.0
     secrets: inherit

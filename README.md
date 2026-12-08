@@ -63,7 +63,7 @@ Link to single-cell best practices and the AnnData and SpatialData docs for shar
 
 ## Releasing the template
 
-Replace `@main` with the new tag in `brand/scverse.yml`, `jupyter-book/myst.yml`, `jupyter-book/_static/custom.css` and `.github/workflows/`, then tag the commit.
+Replace the old tag (now `v0.1.0`) with the new one in `brand/scverse.yml`, `jupyter-book/myst.yml`, `jupyter-book/_static/custom.css` and `.github/workflows/`, then tag the commit.
 Guides move to the release by changing the same references.
 
 ## License

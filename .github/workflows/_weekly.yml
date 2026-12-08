@@ -7,7 +7,7 @@ on:
 
 jobs:
   checks:
-    uses: scverse/guide-template/.github/workflows/_checks.yml@main
+    uses: scverse/guide-template/.github/workflows/_checks.yml@v0.1.0
     secrets: inherit
 
   links:

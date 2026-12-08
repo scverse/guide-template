@@ -1,4 +1,4 @@
-# Site, pull request previews and release PDF, from scverse/guide-template. Pin @main to a tag.
+# Site, pull request previews and release PDF, from scverse/guide-template. Move to a newer tag of scverse/guide-template to pick up fixes.
 name: Publish
 on:
   push:
@@ -16,4 +16,4 @@ concurrency:
   group: publish-${{ github.event.pull_request.number || 'main' }}
 jobs:
   publish:
-    uses: scverse/guide-template/.github/workflows/_publish.yml@main
+    uses: scverse/guide-template/.github/workflows/_publish.yml@v0.1.0

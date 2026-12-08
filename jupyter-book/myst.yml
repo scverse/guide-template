@@ -56,4 +56,6 @@ project:
         - file: glossary.md
 site:
   options:
+    # Shown next to the scverse logo in the header.
+    logo_text: GUIDE_TITLE
     style: _static/custom.css

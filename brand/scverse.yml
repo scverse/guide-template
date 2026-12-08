@@ -34,16 +34,6 @@ site:
     logo_dark: https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.0/brand/logo-dark.svg
     logo_url: https://scverse.org
     favicon: https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.0/brand/favicon.svg
-  nav:
-    - title: Packages
-      url: https://scverse.org/packages/
-    - title: Learn
-      url: https://scverse.org/learn/
-    - title: Zulip
-      url: https://scverse.zulipchat.com
-  actions:
-    - title: scverse.org
-      url: https://scverse.org
   parts:
     footer: |
       A best-practices guide of [scverse](https://scverse.org), the community for foundational tools for omics data in the life sciences.

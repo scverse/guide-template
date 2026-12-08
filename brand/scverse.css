@@ -385,3 +385,9 @@ summary code,
   color: #fff;
   font-size: 1.15em;
 }
+
+/* Licence badges next to the page actions: the footer states the licences, so the icons only add noise. */
+.myst-fm-license-cc-badge,
+.myst-fm-license-badge {
+  display: none;
+}

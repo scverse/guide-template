@@ -106,6 +106,124 @@ body::before {
   );
 }
 
+/*
+ * Map the MyST theme's colour variables to the scverse tokens and the guide accent.
+ * The theme sets them on :root (light) and .dark (dark); both are set here so these win in either mode.
+ * color-scheme makes the light-dark() tokens follow the site's theme toggle, not the OS setting.
+ */
+:root,
+.dark {
+  --myst-color-bg: var(--scverse-color-background);
+  --myst-color-bg-secondary: var(--scverse-color-surface-alt);
+  --myst-color-surface: var(--scverse-color-surface);
+  --myst-color-border: var(--scverse-color-border);
+  --myst-color-prose-body: var(--scverse-color-text);
+  --myst-color-code: var(--scverse-color-code-text);
+}
+
+:root {
+  color-scheme: light;
+  --myst-color-link: var(--guide-accent);
+  --myst-color-link-hover: var(--guide-accent-dark);
+  --myst-color-link-underline: color-mix(
+    in oklch,
+    var(--guide-accent) 45%,
+    transparent
+  );
+  --myst-color-active: var(--guide-accent);
+  --myst-color-active-bg: color-mix(
+    in oklch,
+    var(--guide-accent) 12%,
+    transparent
+  );
+  --myst-color-focus-ring: var(--guide-accent);
+}
+
+/* The accents are too dark on a dark background, so dark mode uses the lighter highlight colour. */
+.dark {
+  color-scheme: dark;
+  --myst-color-link: var(--guide-highlight);
+  --myst-color-link-hover: color-mix(
+    in oklch,
+    var(--guide-highlight) 75%,
+    white
+  );
+  --myst-color-link-underline: color-mix(
+    in oklch,
+    var(--guide-highlight) 45%,
+    transparent
+  );
+  --myst-color-active: var(--guide-highlight);
+  --myst-color-active-bg: color-mix(
+    in oklch,
+    var(--guide-highlight) 15%,
+    transparent
+  );
+  --myst-color-focus-ring: var(--guide-highlight);
+}
+
+.article :is(h1, h2, h3, h4) {
+  color: var(--scverse-color-heading);
+}
+
+/* Header: the guide title next to the logo gives way on narrow screens so the search and theme toggle fit. */
+@media (max-width: 640px) {
+  .myst-home-link > span {
+    display: none;
+  }
+}
+
+/* Footer in the page colours instead of the theme's navy band. */
+footer.footer,
+.dark footer.footer {
+  background: var(--scverse-color-footer-bg);
+  box-shadow: none;
+  border-top: 1px solid var(--scverse-color-border);
+}
+
+/* Previous/next cards name the target page only; the book title above it repeats on every card. */
+.myst-footer-link-group {
+  display: none;
+}
+
+/* Room between the last block of a chapter and its references, set as a section heading. */
+#references {
+  padding-top: 2.5rem;
+}
+
+.myst-bibliography-header {
+  font-size: 1.5rem;
+  color: var(--scverse-color-heading);
+}
+
+/* The recommendation box ({tip}) carries the guide accent. */
+.myst-admonition-tip {
+  border-color: var(--myst-color-active);
+}
+
+.myst-admonition-tip .myst-admonition-header {
+  background: var(--myst-color-active-bg);
+}
+
+/* Glossary terms as plain bold terms, not small caps in link colour. */
+dl.glossary dt,
+.myst-glossary dt {
+  text-transform: none;
+  font-weight: 600;
+  color: var(--scverse-color-heading);
+}
+
+/* Key takeaway cards: compact, flat, with the accent on their left edge. */
+.myst-dropdown-body .myst-card {
+  border-left: 3px solid var(--myst-color-active);
+  margin-block: 0.5rem;
+  box-shadow: none;
+}
+
+.myst-dropdown-body .myst-card-body p {
+  margin: 0;
+}
+
 /* Styling carried over from theislab/single-cell-best-practices (jupyter-book/_static/custom.css). */
 /*
  * Styling the MyST book theme does not provide out of the box, kept close to the look of the previous Sphinx build of this book.
@@ -133,14 +251,9 @@ body::before {
  */
 :where(:not(pre) > code) {
   padding: 0.15em 0.35em;
-  border: 1px solid rgb(231 229 228);
+  border: 1px solid var(--scverse-color-border-muted);
   border-radius: 0.25rem;
-  background-color: rgb(250 250 249);
-}
-
-:where(.dark :not(pre) > code) {
-  border-color: rgb(68 64 60);
-  background-color: rgb(41 37 36);
+  background-color: var(--scverse-color-code-bg);
 }
 
 /*
@@ -171,23 +284,14 @@ summary code,
 
 /* Code cells and their text output: grey backdrop, as in the old build. */
 .myst-code {
-  background-color: rgb(250 250 249);
-}
-
-.dark .myst-code {
-  background-color: rgb(28 25 23);
+  background-color: var(--scverse-color-code-bg);
 }
 
 [data-name="safe-output-stream"],
 [data-name="safe-output-text"] {
   padding: 0.5rem 0.75rem;
   border-radius: 0.25rem;
-  background-color: rgb(245 245 244);
-}
-
-.dark [data-name="safe-output-stream"],
-.dark [data-name="safe-output-text"] {
-  background-color: rgb(41 37 36);
+  background-color: var(--scverse-color-surface-alt);
 }
 
 /*
@@ -204,11 +308,7 @@ summary code,
   margin: 0;
   padding: 0.5rem 0.75rem;
   border-radius: 0.25rem;
-  background-color: rgb(245 245 244);
-}
-
-.dark [data-name="outputs-container"] .jp-RenderedHTML > pre {
-  background-color: rgb(41 37 36);
+  background-color: var(--scverse-color-surface-alt);
 }
 
 /* Cells are grid items, where margins do not collapse, so whatever ends a cell, the code above an empty output included, leaves the gap to the next cell's top margin. */
@@ -263,7 +363,25 @@ summary code,
   animation: none;
 }
 
-/* Key takeaway and other cards carry the guide's accent on their left edge. */
-.myst-card {
-  border-left: 3px solid var(--guide-accent);
+/* Landing page hero, in the scverse gradient. */
+.guide-hero {
+  background: linear-gradient(
+    135deg,
+    var(--scverse-color-gradient-start),
+    var(--guide-accent)
+  );
+  color: #fff;
+  border-radius: var(--scverse-radius);
+  padding: 1.75rem 2rem;
+  margin-block: 1rem 2rem;
+}
+
+.guide-hero p {
+  color: #fff;
+  margin: 0.25rem 0;
+}
+
+.guide-hero strong {
+  color: #fff;
+  font-size: 1.15em;
 }

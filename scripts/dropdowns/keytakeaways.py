@@ -10,7 +10,7 @@ _LINK_IN_CARD = re.compile(r"\{(?:cite[a-z:]*|term|ref|doc|download|numref)\}`|\
 
 
 class Key_takeaways:
-    _str_dropdown_start: str = "```{dropdown} 🧠 Key takeaways\n\n"
+    _str_dropdown_start: str = "```{dropdown} Key takeaways\n:open:\n\n"
 
     _str_dropdown_end: str = "```\n"
 

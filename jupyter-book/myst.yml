@@ -5,8 +5,6 @@ extends:
 project:
   # ── Guide identity: the only settings a new guide changes (plus the accent in _static/custom.css) ──
   title: GUIDE_TITLE
-  authors:
-    - name: GUIDE_TITLE contributors
   # Everyone who writes or reviews a chapter, defined once. Chapters list them by id.
   contributors:
     - id: lorem-ipsum
@@ -48,7 +46,7 @@ project:
     - title: Downstream analysis
       children:
         - file: analysis/hit_calling.ipynb
-    - title: Contributing
+    - title: For authors
       children:
         - file: template/template.ipynb
     - title: Appendix

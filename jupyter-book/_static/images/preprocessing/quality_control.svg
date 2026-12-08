@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
-  <rect width="800" height="360" fill="#eef0f4" stroke="#b8bfcc" stroke-width="2" stroke-dasharray="10 6"/>
-  <line x1="0" y1="0" x2="800" y2="360" stroke="#d3d8e0" stroke-width="2"/>
-  <line x1="800" y1="0" x2="0" y2="360" stroke="#d3d8e0" stroke-width="2"/>
-  <rect x="230.0" y="152.0" width="340" height="56" rx="8" fill="#ffffff" stroke="#b8bfcc"/>
-  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" fill="#5b6475">Figure placeholder: Quality control</text>
+  <!-- Transparent with mid-grey lines, so it reads on light and dark pages. -->
+  <rect x="1" y="1" width="798" height="358" rx="6" fill="none" stroke="#8a93a3" stroke-width="2" stroke-dasharray="10 6"/>
+  <line x1="1" y1="1" x2="799" y2="359" stroke="#8a93a3" stroke-opacity="0.35" stroke-width="1.5"/>
+  <line x1="799" y1="1" x2="1" y2="359" stroke="#8a93a3" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" fill="#8a93a3">Figure placeholder: Quality control</text>
 </svg>

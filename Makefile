@@ -16,3 +16,6 @@ clean:
 pdf:
 	python3 scripts/prebuild/pdf_toc.py
 	cd $(JUPYTER_BOOK_DIR) && jupyter book build --pdf
+
+preview-brand:
+	scripts/dev/preview_brand.sh

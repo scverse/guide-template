@@ -1,4 +1,4 @@
-``````{dropdown} ⚙️ Environment setup
+``````{dropdown} Environment setup
 `````{tab-set}
 
 ````{tab-item} Steps

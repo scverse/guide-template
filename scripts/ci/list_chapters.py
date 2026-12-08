@@ -45,11 +45,25 @@ def demo() -> None:
 
     with tempfile.TemporaryDirectory() as d:
         book = Path(d) / "jupyter-book"
-        for f in ["qc/qc.ipynb", "qc/qc.yml", "norm/a.ipynb", "norm/b.ipynb", "norm/norm.yml", "norm/b.yml", "template/template.ipynb", "template/template.yml", "noenv/x.ipynb"]:
+        for f in [
+            "qc/qc.ipynb",
+            "qc/qc.yml",
+            "norm/a.ipynb",
+            "norm/b.ipynb",
+            "norm/norm.yml",
+            "norm/b.yml",
+            "template/template.ipynb",
+            "template/template.yml",
+            "noenv/x.ipynb",
+        ]:
             (book / f).parent.mkdir(parents=True, exist_ok=True)
             (book / f).touch()
         nbs = {Path(c["notebook"]).name: Path(c["env"]).name for c in chapters(book)}
-        assert nbs == {"a.ipynb": "norm.yml", "b.ipynb": "b.yml", "qc.ipynb": "qc.yml"}, nbs
+        assert nbs == {
+            "a.ipynb": "norm.yml",
+            "b.ipynb": "b.yml",
+            "qc.ipynb": "qc.yml",
+        }, nbs
         hit = changed([str(book / "norm/norm.yml"), "README.md"], book)
         assert [Path(c["notebook"]).name for c in hit] == ["a.ipynb", "b.ipynb"], hit
         assert len(envs(book)) == 3

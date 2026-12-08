@@ -10,37 +10,75 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 :root {
-    /* BEGIN GENERATED BRAND TOKENS – DO NOT EDIT; regenerate with scripts/sync_upstream.py */
-    --scverse-color-gradient-start: oklch(0.405 0.205 270);
-    --scverse-color-gradient-end: oklch(0.799 0.108 236);
-    --scverse-color-background: light-dark(#fff,color-mix(in oklch, #000 76%, oklch(60% .02 245)));
-    --scverse-color-text: light-dark(color-mix(in oklch, #000 64%, oklch(60% .02 245)),color-mix(in oklch, #fff 90%, oklch(60% .02 245)));
-    --scverse-color-heading: light-dark(color-mix(in oklch, #000 48%, oklch(60% .02 245)),color-mix(in oklch, #fff 60%, oklch(60% .02 245)));
-    --scverse-color-text-secondary: light-dark(color-mix(in oklch, #000 32%, oklch(60% .02 245)),color-mix(in oklch, #fff 40%, oklch(60% .02 245)));
-    --scverse-color-text-muted: light-dark(color-mix(in oklch, #000 16%, oklch(60% .02 245)),oklch(60% .02 245));
-    --scverse-color-surface: light-dark(color-mix(in oklch, #fff 90%, oklch(60% .02 245)),color-mix(in oklch, #000 64%, oklch(60% .02 245)));
-    --scverse-color-surface-alt: light-dark(color-mix(in oklch, #fff 94%, oklch(60% .02 245)),color-mix(in oklch, #000 70%, oklch(60% .02 245)));
-    --scverse-color-border: light-dark(color-mix(in oklch, #fff 60%, oklch(60% .02 245)),color-mix(in oklch, #000 32%, oklch(60% .02 245)));
-    --scverse-color-border-muted: light-dark(color-mix(in oklch, #fff 60%, oklch(60% .02 245)),color-mix(in oklch, #000 48%, oklch(60% .02 245)));
-    --scverse-color-code-bg: light-dark(color-mix(in oklch, #fff 94%, oklch(60% .02 245)),color-mix(in oklch, #000 70%, oklch(60% .02 245)));
-    --scverse-color-code-text: light-dark(color-mix(in oklch, #000 48%, oklch(60% .02 245)),color-mix(in oklch, #fff 60%, oklch(60% .02 245)));
-    --scverse-color-footer-bg: light-dark(color-mix(in oklch, #fff 90%, oklch(60% .02 245)),color-mix(in oklch, #000 64%, oklch(60% .02 245)));
-    /* END GENERATED BRAND TOKENS */
+  /* BEGIN GENERATED BRAND TOKENS – DO NOT EDIT; regenerate with scripts/sync_upstream.py */
+  --scverse-color-gradient-start: oklch(0.405 0.205 270);
+  --scverse-color-gradient-end: oklch(0.799 0.108 236);
+  --scverse-color-background: light-dark(
+    #fff,
+    color-mix(in oklch, #000 76%, oklch(60% 0.02 245))
+  );
+  --scverse-color-text: light-dark(
+    color-mix(in oklch, #000 64%, oklch(60% 0.02 245)),
+    color-mix(in oklch, #fff 90%, oklch(60% 0.02 245))
+  );
+  --scverse-color-heading: light-dark(
+    color-mix(in oklch, #000 48%, oklch(60% 0.02 245)),
+    color-mix(in oklch, #fff 60%, oklch(60% 0.02 245))
+  );
+  --scverse-color-text-secondary: light-dark(
+    color-mix(in oklch, #000 32%, oklch(60% 0.02 245)),
+    color-mix(in oklch, #fff 40%, oklch(60% 0.02 245))
+  );
+  --scverse-color-text-muted: light-dark(
+    color-mix(in oklch, #000 16%, oklch(60% 0.02 245)),
+    oklch(60% 0.02 245)
+  );
+  --scverse-color-surface: light-dark(
+    color-mix(in oklch, #fff 90%, oklch(60% 0.02 245)),
+    color-mix(in oklch, #000 64%, oklch(60% 0.02 245))
+  );
+  --scverse-color-surface-alt: light-dark(
+    color-mix(in oklch, #fff 94%, oklch(60% 0.02 245)),
+    color-mix(in oklch, #000 70%, oklch(60% 0.02 245))
+  );
+  --scverse-color-border: light-dark(
+    color-mix(in oklch, #fff 60%, oklch(60% 0.02 245)),
+    color-mix(in oklch, #000 32%, oklch(60% 0.02 245))
+  );
+  --scverse-color-border-muted: light-dark(
+    color-mix(in oklch, #fff 60%, oklch(60% 0.02 245)),
+    color-mix(in oklch, #000 48%, oklch(60% 0.02 245))
+  );
+  --scverse-color-code-bg: light-dark(
+    color-mix(in oklch, #fff 94%, oklch(60% 0.02 245)),
+    color-mix(in oklch, #000 70%, oklch(60% 0.02 245))
+  );
+  --scverse-color-code-text: light-dark(
+    color-mix(in oklch, #000 48%, oklch(60% 0.02 245)),
+    color-mix(in oklch, #fff 60%, oklch(60% 0.02 245))
+  );
+  --scverse-color-footer-bg: light-dark(
+    color-mix(in oklch, #fff 90%, oklch(60% 0.02 245)),
+    color-mix(in oklch, #000 64%, oklch(60% 0.02 245))
+  );
+  /* END GENERATED BRAND TOKENS */
 
-    /* Derived: the brand gradient used for hero surfaces and the active-nav underline. */
-    --scverse-gradient: linear-gradient(
-        135deg,
-        var(--scverse-color-gradient-start),
-        var(--scverse-color-gradient-end)
-    );
+  /* Derived: the brand gradient used for hero surfaces and the active-nav underline. */
+  --scverse-gradient: linear-gradient(
+    135deg,
+    var(--scverse-color-gradient-start),
+    var(--scverse-color-gradient-end)
+  );
 
-    /* Typography: Inter is the website's typeface, self-hosted alongside the theme. */
-    --scverse-font-body: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    --scverse-font-mono: "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  /* Typography: Inter is the website's typeface, self-hosted alongside the theme. */
+  --scverse-font-body:
+    "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --scverse-font-mono:
+    "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 
-    /* Shared component geometry. */
-    --scverse-radius: 0.35rem;
-    --scverse-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 8%);
+  /* Shared component geometry. */
+  --scverse-radius: 0.35rem;
+  --scverse-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 8%);
 }
 
 /* Defaults, overridden by each guide's custom.css. */
@@ -61,7 +99,11 @@ body::before {
   inset: 0 0 auto 0;
   height: 4px;
   z-index: 100;
-  background: linear-gradient(90deg, var(--scverse-color-gradient-start), var(--guide-accent));
+  background: linear-gradient(
+    90deg,
+    var(--scverse-color-gradient-start),
+    var(--guide-accent)
+  );
 }
 
 article a:not(.myst-card):not(.no-underline) {

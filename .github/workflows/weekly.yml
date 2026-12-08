@@ -11,5 +11,5 @@ jobs:
   weekly:
     # The template's own placeholder links (lamin.ai/scverse/GUIDE_SLUG) never resolve.
     if: github.repository != 'scverse/guide-template'
-    uses: scverse/guide-template/.github/workflows/_weekly.yml@v0.1.1
+    uses: scverse/guide-template/.github/workflows/_weekly.yml@v0.1.2
     secrets: inherit

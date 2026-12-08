@@ -46,6 +46,8 @@ jobs:
         with:
           name: book-html
           path: site
+      # Branch-based Pages runs Jekyll, which drops folders starting with "_" such as _assets.
+      - run: touch site/.nojekyll
       - uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: site

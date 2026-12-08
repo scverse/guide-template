@@ -1,0 +1,28 @@
+# GUIDE_TITLE
+
+> Best practices for GUIDE_TOPIC analysis with the scverse ecosystem, with one recommended method per analysis step.
+
+Start here: [GUIDE_TITLE](https://scverse.org/guide-template/index.md)
+
+## Preprocessing
+
+- [Preprocessing](https://scverse.org/guide-template/preprocessing.md): From raw profiles to data you can compare, in two steps.
+- [Quality control](https://scverse.org/guide-template/preprocessing/quality-control.md): Which wells and cells to keep, and how to flag low-quality profiles before any analysis.
+- [Normalization](https://scverse.org/guide-template/preprocessing/normalization.md): How to make profiles comparable across plates and batches.
+
+## Downstream analysis
+
+- [Hit calling](https://scverse.org/guide-template/analysis/hit-calling.md): How to decide which perturbations change the phenotype, with a recommended test and its evidence.
+
+## For authors
+
+- [Template Guide](https://scverse.org/guide-template/template/template.md)
+
+## Appendix
+
+- [Glossary](https://scverse.org/guide-template/glossary.md)
+
+## Optional
+
+- [All pages in one file](https://scverse.org/guide-template/llms-full.txt)
+- [Recommended method per analysis step, with evidence](https://scverse.org/guide-template/recommendations.json)

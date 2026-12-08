@@ -1,0 +1,59 @@
+{
+  "guide": "GUIDE_TITLE",
+  "url": "https://scverse.org/guide-template",
+  "recommendations": [
+    {
+      "step": "Quality control",
+      "method": "Lorem QC",
+      "evidence": "independent benchmark",
+      "alternatives": [
+        "Ipsum filter",
+        "Dolor threshold"
+      ],
+      "tools": [
+        "mantispy"
+      ],
+      "chapter": "Quality control",
+      "url": "https://scverse.org/guide-template/preprocessing/quality-control"
+    },
+    {
+      "step": "Normalization",
+      "method": "Sit scaling",
+      "evidence": "independent benchmark",
+      "alternatives": [
+        "Amet transform"
+      ],
+      "tools": [
+        "mantispy"
+      ],
+      "chapter": "Normalization",
+      "url": "https://scverse.org/guide-template/preprocessing/normalization"
+    },
+    {
+      "step": "Hit calling",
+      "method": "Consectetur test",
+      "evidence": "method authors' evaluation",
+      "alternatives": [
+        "Adipiscing score"
+      ],
+      "tools": [
+        "mantispy"
+      ],
+      "chapter": "Hit calling",
+      "url": "https://scverse.org/guide-template/analysis/hit-calling"
+    },
+    {
+      "step": "Example step",
+      "method": "Example method",
+      "evidence": "community practice",
+      "alternatives": [
+        "Other method"
+      ],
+      "tools": [
+        "scanpy"
+      ],
+      "chapter": "Template Guide",
+      "url": "https://scverse.org/guide-template/template/template"
+    }
+  ]
+}

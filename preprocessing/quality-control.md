@@ -66,7 +66,7 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu 
 
 **Figure 1.**
 
-![Figure 1](https://scverse.org/guide-template/_public/quality_control-eda9aaf594f0e29a8cc89c664404eaa7.svg)
+![Figure 1](https://scverse.org/guide-template/_public/quality_control-175f5b05f662ca73976927d940c751f8.svg)
 
 Image description: Placeholder for a quality control figure: a dashed grey box with two crossing diagonal lines and the label "Figure placeholder" in the centre.
 

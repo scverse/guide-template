@@ -119,7 +119,7 @@ Screen readers and AI agents both read it, and the build fails if it is missing 
 
 **Figure 1.**
 
-![Figure 1](https://scverse.org/guide-template/_public/example-4c62ad33608cc34106b5892f9fe30e2d.png)
+![Figure 1](https://scverse.org/guide-template/_public/example-15efe68e010c6c667092a2778ee93fe0.png)
 
 Image description: Diagram of how unique molecular identifiers (UMIs) remove PCR duplicates. Four RNA molecules get a UMI each, are amplified and sequenced, and deduplication collapses reads with the same UMI back to one per molecule. Two panels below show the errors this misses: a nucleotide substitution during amplification or sequencing changes a UMI, and a read can map to two genes in the reference genome.
 

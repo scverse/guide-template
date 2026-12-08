@@ -66,7 +66,7 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu 
 
 **Figure 1.**
 
-![Figure 1](https://scverse.org/guide-template/_public/hit_calling-df1919b2a9fb4b88db317a13a08d8a2d.svg)
+![Figure 1](https://scverse.org/guide-template/_public/hit_calling-910e80b697b19610c9212a2791f98729.svg)
 
 Image description: Placeholder for a hit calling figure: a dashed grey box with two crossing diagonal lines and the label "Figure placeholder" in the centre.
 

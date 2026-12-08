@@ -18,6 +18,9 @@ project:
     - README.md
   # Add each chapter's .bib file here.
   bibliography:
+    - preprocessing/quality_control.bib
+    - preprocessing/normalization.bib
+    - analysis/hit_calling.bib
     - template/template.bib
   exports:
     - format: pdf
@@ -27,7 +30,14 @@ project:
   # Chapter URLs follow file paths. Move chapters by editing this list, never by moving files.
   toc:
     - file: intro/intro.md
-    - title: Example section
+    - file: preprocessing/index.md
+      children:
+        - file: preprocessing/quality_control.ipynb
+        - file: preprocessing/normalization.ipynb
+    - title: Downstream analysis
+      children:
+        - file: analysis/hit_calling.ipynb
+    - title: Contributing
       children:
         - file: template/template.ipynb
     - title: Appendix

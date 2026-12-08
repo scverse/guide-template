@@ -1,0 +1,8 @@
+1
+Lorem ipsum dolor sit amet: why normalization matters.
+
+2
+Use Sit scaling by default; the alternatives are in the table.
+
+3
+Duis aute irure dolor: check the result before moving on.

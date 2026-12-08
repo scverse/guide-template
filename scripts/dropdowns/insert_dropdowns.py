@@ -5,8 +5,8 @@ from pathlib import Path
 from keytakeaways import Key_takeaways
 
 black_list_directories = ["_build", "_static", "src"]
-black_list_files_yml = ["intro"]
-black_list_files_lamin = ["intro"]
+black_list_files_yml = ["intro", "index"]
+black_list_files_lamin = ["intro", "index"]
 
 
 with open("scripts/dropdowns/env_setup.md") as f:

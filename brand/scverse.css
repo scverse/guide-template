@@ -114,6 +114,11 @@ article a:not(.myst-card):hover {
   color: var(--guide-accent-dark);
 }
 
+/* The accents are dark blues and oranges; in dark mode links use the lighter highlight colour so they stay readable. */
+.dark article a:not(.myst-card):not(.no-underline) {
+  color: var(--guide-highlight);
+}
+
 .myst-card:hover {
   border-color: var(--guide-highlight);
 }

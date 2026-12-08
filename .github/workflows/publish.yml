@@ -1,0 +1,19 @@
+# Site, pull request previews and release PDF, from scverse/guide-template. Pin @main to a tag.
+name: Publish
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, closed]
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: publish-${{ github.event.pull_request.number || 'main' }}
+jobs:
+  publish:
+    uses: scverse/guide-template/.github/workflows/_publish.yml@main

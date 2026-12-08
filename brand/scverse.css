@@ -106,23 +106,6 @@ body::before {
   );
 }
 
-article a:not(.myst-card):not(.no-underline) {
-  color: var(--guide-accent);
-}
-
-article a:not(.myst-card):hover {
-  color: var(--guide-accent-dark);
-}
-
-/* The accents are dark blues and oranges; in dark mode links use the lighter highlight colour so they stay readable. */
-.dark article a:not(.myst-card):not(.no-underline) {
-  color: var(--guide-highlight);
-}
-
-.myst-card:hover {
-  border-color: var(--guide-highlight);
-}
-
 /* Styling carried over from theislab/single-cell-best-practices (jupyter-book/_static/custom.css). */
 /*
  * Styling the MyST book theme does not provide out of the box, kept close to the look of the previous Sphinx build of this book.
@@ -278,4 +261,9 @@ summary code,
 /* The theme animates an open section from no height to its full height whenever the browser lays it out, page load included, which is the animation the sections being open from the first frame are there to avoid. */
 .myst-toc .collapsible-content {
   animation: none;
+}
+
+/* Key takeaway and other cards carry the guide's accent on their left edge. */
+.myst-card {
+  border-left: 3px solid var(--guide-accent);
 }

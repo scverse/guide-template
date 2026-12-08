@@ -1,0 +1,11 @@
+# Lint, environments and chapter execution, from scverse/guide-template. Pin @main to a tag.
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+jobs:
+  checks:
+    uses: scverse/guide-template/.github/workflows/_checks.yml@main
+    secrets: inherit

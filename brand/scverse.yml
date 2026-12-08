@@ -1,7 +1,13 @@
 # scverse brand and shared MyST config for guide books.
 # Every guide extends this file from a pinned tag of scverse/guide-template.
+# On release, replace @main in the URLs below with the new tag.
 version: 1
 project:
+  license:
+    content: CC-BY-4.0
+    code: Apache-2.0
+  plugins:
+    - https://cdn.jsdelivr.net/gh/scverse/guide-template@main/scripts/myst/open_dropdowns.mjs
   settings:
     output_matplotlib_strings: remove
   references:
@@ -24,3 +30,21 @@ site:
   template: book-theme
   options:
     folders: true
+    logo: https://cdn.jsdelivr.net/gh/scverse/guide-template@main/brand/logo-light.svg
+    logo_dark: https://cdn.jsdelivr.net/gh/scverse/guide-template@main/brand/logo-dark.svg
+    logo_url: https://scverse.org
+    favicon: https://cdn.jsdelivr.net/gh/scverse/guide-template@main/brand/favicon.svg
+  nav:
+    - title: Packages
+      url: https://scverse.org/packages/
+    - title: Learn
+      url: https://scverse.org/learn/
+    - title: Zulip
+      url: https://scverse.zulipchat.com
+  actions:
+    - title: scverse.org
+      url: https://scverse.org
+  parts:
+    footer: |
+      A best-practices guide of [scverse](https://scverse.org), the community for foundational tools for omics data in the life sciences.
+      Content is licensed under CC-BY-4.0 and code under Apache-2.0.

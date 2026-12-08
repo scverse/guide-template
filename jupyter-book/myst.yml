@@ -7,10 +7,21 @@ project:
   title: GUIDE_TITLE
   authors:
     - name: GUIDE_TITLE contributors
+  # Everyone who writes or reviews a chapter, defined once. Chapters list them by id.
+  contributors:
+    - id: lorem-ipsum
+      name: Lorem Ipsum
+      github: lorem-ipsum
+      orcid: 0000-0000-0000-0000
+      affiliations: Placeholder Institute
+    - id: dolor-sit
+      name: Dolor Sit
+      github: dolor-sit
+    - id: amet-consectetur
+      name: Amet Consectetur
+      github: amet-consectetur
   github: scverse/GUIDE_SLUG
   # ───────────────────────────────────────────────────────────────────────────────────────────────────
-  plugins:
-    - ../scripts/myst/open_dropdowns.mjs
   exclude:
     - _build
     - .DS_Store
@@ -45,5 +56,4 @@ project:
         - file: glossary.md
 site:
   options:
-    logo: _static/logo.svg
     style: _static/custom.css

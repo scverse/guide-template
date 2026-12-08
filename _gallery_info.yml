@@ -1,0 +1,9 @@
+# Card for this guide on the scverse guides gallery.
+thumbnail: thumbnail.svg
+description: GUIDE_TOPIC analysis with the scverse ecosystem, one recommended method per step.
+tags:
+  modalities:
+    - GUIDE_TOPIC
+  packages:
+    - anndata
+    - spatialdata

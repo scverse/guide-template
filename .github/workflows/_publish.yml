@@ -1,0 +1,76 @@
+# Reusable: publish to the gh-pages branch. Pushes to main replace the site; pull requests
+# from this repository get a preview under _preview/<number>/ and a comment with the link,
+# which is removed when the pull request closes.
+name: publish
+
+on:
+  workflow_call:
+
+jobs:
+  vars:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.action != 'closed')
+    runs-on: ubuntu-latest
+    outputs:
+      base_url: ${{ steps.v.outputs.base_url }}
+      folder: ${{ steps.v.outputs.folder }}
+    steps:
+      - id: v
+        env:
+          REPO: ${{ github.event.repository.name }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -n "$PR" ]; then folder="_preview/$PR"; else folder="."; fi
+          base="/$REPO"; [ "$folder" != "." ] && base="$base/$folder"
+          echo "folder=$folder" >> "$GITHUB_OUTPUT"
+          echo "base_url=$base" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: vars
+    uses: scverse/guide-template/.github/workflows/_build.yml@main
+    permissions:
+      contents: write
+    with:
+      base_url: ${{ needs.vars.outputs.base_url }}
+      pdf: ${{ github.event_name == 'release' }}
+      release_tag: ${{ github.event.release.tag_name }}
+
+  deploy:
+    needs: [vars, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: book-html
+          path: site
+      - uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: site
+          target-folder: ${{ needs.vars.outputs.folder }}
+          clean-exclude: _preview
+          force: false
+      - if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: https://${{ github.repository_owner }}.github.io${{ needs.vars.outputs.base_url }}/
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "$GITHUB_REPOSITORY" \
+            --edit-last --create-if-none --body "Preview of this pull request: $URL"
+
+  remove-preview:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+      - env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          git rm -r -q --ignore-unmatch "_preview/$PR"
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Remove preview $PR" || exit 0
+          git push

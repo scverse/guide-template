@@ -1,0 +1,76 @@
+# Reusable: lint, resolve every chapter environment, and execute chapters.
+# Pull requests execute the chapters whose folder they touch; other events execute all of them.
+name: checks
+
+on:
+  workflow_call:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: j178/prek-action@v3.0.0
+
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      envs: ${{ steps.l.outputs.envs }}
+      chapters: ${{ steps.l.outputs.chapters }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: l
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          echo "envs=$(python3 scripts/ci/list_chapters.py --envs)" >> "$GITHUB_OUTPUT"
+          if [ -n "$BASE_REF" ]; then
+            git diff --name-only "origin/$BASE_REF...HEAD" | python3 scripts/ci/list_chapters.py --changed > chapters.json
+          else
+            python3 scripts/ci/list_chapters.py > chapters.json
+          fi
+          echo "chapters=$(cat chapters.json)" >> "$GITHUB_OUTPUT"
+
+  environments:
+    needs: list
+    if: needs.list.outputs.envs != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: ${{ fromJSON(needs.list.outputs.envs) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mamba-org/setup-micromamba@v3
+        with:
+          cache-downloads: true
+          environment-file: ${{ matrix.environment }}
+          environment-name: currentenv
+          condarc: |
+            channel_priority: disabled
+
+  execute:
+    needs: list
+    if: needs.list.outputs.chapters != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter: ${{ fromJSON(needs.list.outputs.chapters) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mamba-org/setup-micromamba@v3
+        with:
+          cache-downloads: true
+          environment-file: ${{ matrix.chapter.env }}
+          environment-name: currentenv
+          create-args: nbconvert ipykernel
+          condarc: |
+            channel_priority: disabled
+      - name: Execute notebook
+        shell: micromamba-shell {0}
+        env:
+          LAMIN_API_KEY: ${{ secrets.LAMIN_API_KEY }}
+        run: jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=3600 --output-dir "$RUNNER_TEMP" "${{ matrix.chapter.notebook }}"

@@ -1,0 +1,43 @@
+# Reusable: weekly health check. Runs every chapter and checks external links;
+# opens an issue when either fails, so breakage from upstream changes shows up.
+name: weekly
+
+on:
+  workflow_call:
+
+jobs:
+  checks:
+    uses: scverse/guide-template/.github/workflows/_checks.yml@main
+    secrets: inherit
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: |
+          pip install uv
+          uv pip install --system "jupyter-book==2.1.7" jupytext beautifulsoup4
+      - run: make dropdown
+      # ponytail: MyST's own link checker, failing only on external links; it misreports in-page
+      # anchors such as key takeaways as broken. Switch to lychee if it gets noisy.
+      - run: |
+          cd jupyter-book
+          jupyter book build --html --ci --check-links 2>&1 | tee build.log
+          ! grep -E '⛔️ .*Link for "https?://' build.log
+
+  report:
+    needs: [checks, links]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Weekly check failed" \
+            --body "A chapter failed to execute or a link is broken: $RUN_URL"

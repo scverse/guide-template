@@ -1,0 +1,15 @@
+# Weekly chapter run and external link check, from scverse/guide-template. Pin @main to a tag.
+name: Weekly
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  weekly:
+    # The template's own placeholder links (lamin.ai/scverse/GUIDE_SLUG) never resolve.
+    if: github.repository != 'scverse/guide-template'
+    uses: scverse/guide-template/.github/workflows/_weekly.yml@main
+    secrets: inherit

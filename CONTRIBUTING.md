@@ -131,16 +131,15 @@ Finally, the `_keytakeaways.txt` file summarizes the chapter’s main ideas, fol
 
 Each `.ipynb` notebook should follow this standard structure:
 
-0. ✍️ **Authors and Reviewers**: At the top of the notebook, include a section listing the authors and reviewers who contributed to the chapter. This section should be formatted as follows:
+0. ✍️ **Authors and Reviewers**: At the top of the notebook, list the authors and reviewers by id. Define each person once under `contributors` in `jupyter-book/myst.yml`, with their name, GitHub handle and ORCID, and the theme shows them under the chapter title:
 
 ```markdown
 ---
 authors:
-  - name: Lukas Heumos
-  - name: Luis Heinzlmeier
-  - name: Isaac Virshup
-    roles:
-      - writing – review & editing
+  - lorem-ipsum
+  - dolor-sit
+reviewers:
+  - amet-consectetur
 ---
 ```
 
@@ -152,10 +151,8 @@ authors:
 3. 📖 **Main Content**
 4. 🔗 **See Also** _(Dropdown)_
 5. ❓ **Quiz / Flashcards**
-6. 👥 **Contributors**
-
-The references and the contributors sections are rendered by the theme at the end of every page.
-Do not add a `## References` heading or a `{bibliography}` directive yourself, or the page ends up with two references sections.
+   The references and the contributors are rendered by the theme at the end of every page.
+   Do not add a `## References` heading or a `{bibliography}` directive yourself, or the page ends up with two references sections.
 
 All dropdowns immediately following the title are automatically inserted if they meet the corresponding [requirements](#key-takeaways-environment-and-lamin-dropdown).
 In addition, each chapter should conclude with a few questions that reinforce the main concepts covered.

@@ -1,14 +1,15 @@
 <!-- https://scverse.org/guide-template/template/template -->
 You are here: [GUIDE_TITLE](https://scverse.org/guide-template/index.md) › Template Guide
 Authors: Lorem Ipsum, Dolor Sit
+Reviewers: Amet Consectetur
 
 # Template Guide
 
 **Key takeaways**
 
-- This is the first key takeaway, which will link you to `## Keytakeaways` when you click on it.
-- This is the first key takeaway, which will link you to `## Figures` when you click on it.
-- This key takeaway shares the `## Figures` heading with key takeaway 2, so it points at key takeaway 2’s label instead of adding a second one — see the `:<label>` syntax in `CONTRIBUTING.md`.
+- This is the first key takeaway, which will link you to `## Key takeaways` when you click on it.
+- This is the second key takeaway, which will link you to `## Figures` when you click on it.
+- This key takeaway shares the `## Figures` heading with key takeaway 2, so it points at key takeaway 2’s label instead of adding a second one, using the `:<label>` syntax in `CONTRIBUTING.md`.
 
 **Environment setup**
 
@@ -55,12 +56,6 @@ We aim to write clean code that avoids generating warnings in the first place.
 But to reduce verbose or noisy output, we should filter out unimportant warnings at the start of the notebook.
 Add the tag `remove-input` to this cell.
 
-```python
-import warnings
-
-warnings.filterwarnings("ignore")
-```
-
 ## Data from LaminDB
 
 We use lamindb to store, share, and load datasets and notebooks using the [scverse/GUIDE_SLUG](https://lamin.ai/scverse/GUIDE_SLUG) instance.
@@ -96,6 +91,8 @@ For example:
 
 Helpful Links:
 
+- [https://mystmd.org/guide/glossaries-and-terms](https://mystmd.org/guide/glossaries-and-terms)
+
 ## Admonitions
 
 Use dropdowns whenever possible so that the reader is not overwhelmed by the content.
@@ -109,7 +106,7 @@ Admonitions and dropdowns currently can’t be linked to at all, `:name:` includ
 
 Helpful links:
 
-- [https://​mystmd​.org​/guide​/admonitions](https://mystmd.org/guide/admonitions)
+- [https://mystmd.org/guide/admonitions](https://mystmd.org/guide/admonitions)
 
 ## Figures
 
@@ -119,7 +116,7 @@ Screen readers and AI agents both read it, and the build fails if it is missing 
 
 **Figure 1.**
 
-![Figure 1](https://scverse.org/guide-template/_public/example-a124bc42774a16a3f1627d71f2cfb821.png)
+![Figure 1](https://scverse.org/guide-template/_public/example-6b0a0b5bc76a05dc42f2ca7b5ebd6672.png)
 
 Image description: Diagram of how unique molecular identifiers (UMIs) remove PCR duplicates. Four RNA molecules get a UMI each, are amplified and sequenced, and deduplication collapses reads with the same UMI back to one per molecule. Two panels below show the errors this misses: a nucleotide substitution during amplification or sequencing changes a UMI, and a read can map to two genes in the reference genome.
 
@@ -127,7 +124,7 @@ Caption: Figure Caption.
 
 Helpful Links:
 
-- [https://​mystmd​.org​/guide​/figures](https://mystmd.org/guide/figures)
+- [https://mystmd.org/guide/figures](https://mystmd.org/guide/figures)
 
 ## Code
 
@@ -145,7 +142,7 @@ To reduce noise, we should aim to write clean code that avoids generating warnin
 
 Helpful Links:
 
-- [https://​mystmd​.org​/guide​/notebook​-configuration​#notebook​-cell​-tags](https://mystmd.org/guide/notebook-configuration#notebook-cell-tags)
+- [https://mystmd.org/guide/notebook-configuration#notebook-cell-tags](https://mystmd.org/guide/notebook-configuration#notebook-cell-tags)
 
 Add a `seealso` dropdown after the last paragraph and before the quiz title to provide further reading and other links.
 
@@ -157,29 +154,13 @@ Add a `seealso` dropdown after the last paragraph and before the quiz title to p
 
 Use `scripts/quiz.py` to create self-assessment questions, or delete this section and the next cell.
 
-```python
-%run ../../scripts/quiz.py
-
-with quiz_tabs():
-    flip_card("q1", "What is 2 + 2?", "4")
-    multiple_choice_question(
-        "q1",
-        "What is the capital of France?",
-        ["Paris", "London", "Berlin", "Madrid"],
-        "Paris",
-        {
-            "London": "London is the capital of the UK",
-            "Berlin": "Berlin is the capital of Germany",
-            "Madrid": "Madrid is the capital of Spain",
-        },
-    )
-```
-
 Cite papers with [Heumos *et al.*, 2023] in the text, while `Heumos2023` corresponds to the id in `template.bib`.
 Add the `.bib` file to `bibliography:` in `myst.yml`.
-Add a bibliography at the end of the chapter using the following syntax:
+MyST lists the cited references at the end of the chapter.
 
 Helpful Links:
+
+- [https://mystmd.org/guide/citations](https://mystmd.org/guide/citations)
 
 ## Contributors
 

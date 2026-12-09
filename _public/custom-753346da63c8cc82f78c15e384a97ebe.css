@@ -1,7 +1,10 @@
 /* scverse brand, shared by every guide. Use the same tag as in myst.yml. */
-@import url("https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.3/brand/scverse.css");
+@import url("https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.4/brand/scverse.css");
 
-/* Guide accent. Copy one preset from below; they match scverse/event-template. */
+/*
+ * Guide accent. Copy one preset from below; they match scverse/event-template except for a darker teal.
+ * Links and the hero use --guide-accent-dark, so it needs a contrast of at least 4.5:1 on white.
+ */
 :root {
   --guide-accent: #262fb5;
   --guide-accent-dark: #1a2180;
@@ -12,6 +15,6 @@
  * Presets:
  * Default blue:        --guide-accent: #262fb5; --guide-accent-dark: #1a2180; --guide-highlight: #74c8fa;
  * Morphology / orange: --guide-accent: #e5864b; --guide-accent-dark: #b85d2a; --guide-highlight: #fbb822;
- * Spatial / teal:      --guide-accent: #40a9ff; --guide-accent-dark: #0080dd; --guide-highlight: #6cf1a1;
+ * Spatial / teal:      --guide-accent: #40a9ff; --guide-accent-dark: #0073c7; --guide-highlight: #6cf1a1;
  * Single-cell / pink:  --guide-accent: #de367b; --guide-accent-dark: #a01d55; --guide-highlight: #969dea;
  */

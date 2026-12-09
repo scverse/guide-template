@@ -1,6 +1,7 @@
 <!-- https://scverse.org/guide-template/analysis/hit-calling -->
 You are here: [GUIDE_TITLE](https://scverse.org/guide-template/index.md) › Hit calling
 Authors: Lorem Ipsum, Dolor Sit
+Reviewers: Amet Consectetur
 
 # Hit calling
 
@@ -66,7 +67,7 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu 
 
 **Figure 1.**
 
-![Figure 1](https://scverse.org/guide-template/_public/hit_calling-679f68d2dc65b2153b80389570acf55e.svg)
+![Figure 1](https://scverse.org/guide-template/_public/hit_calling-c869c752adf2d55e9125c5692acf9c4b.svg)
 
 Image description: Placeholder for a hit calling figure: a dashed grey box with two crossing diagonal lines and the label "Figure placeholder" in the centre.
 

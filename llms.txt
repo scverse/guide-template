@@ -16,7 +16,7 @@ Start here: [GUIDE_TITLE](https://scverse.org/guide-template/index.md)
 
 ## For authors
 
-- [Template Guide](https://scverse.org/guide-template/template/template.md)
+- [Template Guide](https://scverse.org/guide-template/template/template.md): How to write a chapter of this guide, with the snippets for figures, citations, glossary terms and quizzes.
 
 ## Appendix
 

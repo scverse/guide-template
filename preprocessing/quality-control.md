@@ -1,6 +1,7 @@
 <!-- https://scverse.org/guide-template/preprocessing/quality-control -->
 You are here: [GUIDE_TITLE](https://scverse.org/guide-template/index.md) › [Preprocessing](https://scverse.org/guide-template/preprocessing.md) › Quality control
 Authors: Lorem Ipsum, Dolor Sit
+Reviewers: Amet Consectetur
 
 # Quality control
 
@@ -66,7 +67,7 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu 
 
 **Figure 1.**
 
-![Figure 1](https://scverse.org/guide-template/_public/quality_control-6f80134d339ffe710502141c337327a3.svg)
+![Figure 1](https://scverse.org/guide-template/_public/quality_control-6486eb781dd0f0562d62641bf1a01b16.svg)
 
 Image description: Placeholder for a quality control figure: a dashed grey box with two crossing diagonal lines and the label "Figure placeholder" in the centre.
 

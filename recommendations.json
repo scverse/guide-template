@@ -41,19 +41,6 @@
       ],
       "chapter": "Hit calling",
       "url": "https://scverse.org/guide-template/analysis/hit-calling"
-    },
-    {
-      "step": "Example step",
-      "method": "Example method",
-      "evidence": "community practice",
-      "alternatives": [
-        "Other method"
-      ],
-      "tools": [
-        "scanpy"
-      ],
-      "chapter": "Template Guide",
-      "url": "https://scverse.org/guide-template/template/template"
     }
   ]
 }

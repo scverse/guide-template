@@ -36,6 +36,8 @@ project:
   exports:
     - format: pdf
       template: _templates/pdf
+      authors:
+        - name: GUIDE_TITLE contributors
       toc: _build/pdf_toc.yml
       output: exports/book.pdf
   # Chapter URLs follow file paths. Move chapters by editing this list, never by moving files.

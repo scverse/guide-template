@@ -65,7 +65,7 @@
 \title{\Huge \textbf{[-doc.title-]}[# if doc.subtitle #] \\ \huge [-doc.subtitle-][# endif #]}
 \author{\textsc{
 [#- for author in doc.authors #]
-  [#- if not loop.first #] and [# endif #][-author.name-][# if not loop.last and not loop.first #], [# endif #]
+  [#- if not loop.first #][# if loop.last #] and [# else #], [# endif #][# endif #][-author.name-]
 [#- endfor -#]
 }}
 
@@ -77,17 +77,13 @@
 \maketitle
 
 \tableofcontents
-% \listoffigures
-% \listoftables
 
 \mainmatter
 
-% \include{preface.tex}
-% \include{acknowledgements.tex}
-
-% The preamble comes before the first chapter, so leave it unnumbered.
+% The preamble is the first chapter. Leave it unnumbered and number the chapters after it.
 \setcounter{secnumdepth}{-1}
-\pretocmd{\chapter}{\setcounter{secnumdepth}{2}}{}{}
+\newif\ifpreambledone
+\pretocmd{\chapter}{\ifpreambledone\setcounter{secnumdepth}{2}\fi\global\preambledonetrue}{}{}
 
 [- CONTENT -]
 

@@ -1,5 +1,11 @@
 // LaTeX has no handler for dropdowns, cards or tabs and silently drops them with their content.
 const printed = process.argv.some((arg) => arg === "--pdf" || arg === "--tex");
+const containers = ["card", "grid", "tabSet", "header", "footer"];
+
+const bold = (children) => ({
+  type: "paragraph",
+  children: [{ type: "strong", children }],
+});
 
 function unfold(node) {
   node.children?.forEach(unfold);
@@ -10,13 +16,10 @@ function unfold(node) {
     node.type = "admonitionTitle";
   } else if (node.type === "tabItem") {
     node.type = "div";
-    node.children.unshift({
-      type: "paragraph",
-      children: [
-        { type: "strong", children: [{ type: "text", value: node.title }] },
-      ],
-    });
-  } else if (["card", "grid", "tabSet"].includes(node.type)) {
+    node.children.unshift(bold([{ type: "text", value: node.title }]));
+  } else if (node.type === "cardTitle") {
+    Object.assign(node, bold(node.children));
+  } else if (containers.includes(node.type)) {
     node.type = "div";
   }
 }

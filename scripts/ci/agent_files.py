@@ -382,6 +382,10 @@ def main(html_dir: Path, book_dir: Path, site_url: str) -> int:
         out = html_dir / url_to_md[url][len(site) + 1 :]
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(md)
+        # Also <page>/index.md, so a request for <page>/ with Accept: text/markdown can be
+        # rewritten to <page>/index.md without regex rules at the CDN.
+        if url != "/":
+            (html_dir / url.strip("/") / "index.md").write_text(md)
         rendered.append((f, title, url_to_md[url], md))
         failures += [f"{f}: {what}" for what in page.missing_alt]
         n_fig += page.figures

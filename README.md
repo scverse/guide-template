@@ -77,7 +77,7 @@ Link to single-cell best practices and the AnnData and SpatialData docs for shar
 Replace the current tag with the new one everywhere, commit, tag the commit, and push the tag before `main`, because the workflows on `main` call the new tag:
 
 ```bash
-OLD=v0.1.3 NEW=v0.1.4
+OLD=v0.1.4 NEW=v0.1.4
 git grep -lIF "$OLD" | xargs sed -i '' "s/$OLD/$NEW/g"
 ```
 

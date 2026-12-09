@@ -1,7 +1,7 @@
 version: 1
 # scverse brand and shared config, pinned to a tag of scverse/guide-template.
 extends:
-  - https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.3/brand/scverse.yml
+  - https://cdn.jsdelivr.net/gh/scverse/guide-template@v0.1.4/brand/scverse.yml
 project:
   # ── Guide identity: the only settings a new guide changes (plus the accent in _static/custom.css) ──
   title: GUIDE_TITLE

@@ -1,204 +1,103 @@
+"""Write a generated block under each chapter's title: reviewers, key takeaways, environment and data dropdowns.
+
+Run from the guide root (`make dropdown`). The block ends at <!-- END DROPDOWNS --> and is rewritten
+on every run, so don't commit it. A notebook gets the environment dropdown when it has an environment
+file and the data dropdown when its code uses lamindb.
+"""
+
 import json
-from collections.abc import Sequence
+import re
 from pathlib import Path
 
-from keytakeaways import Key_takeaways
+import yaml
 
-black_list_directories = ["_build", "_static", "src"]
-black_list_files_yml = ["intro", "index"]
-black_list_files_lamin = ["intro", "index"]
-
-
-with open("scripts/dropdowns/env_setup.md") as f:
-    md_env_setup = f.read()
-
-with open("scripts/dropdowns/lamin_setup.md") as f:
-    md_lamin_setup = f.read()
+BOOK = Path("jupyter-book")
+ANCHOR = "<!-- END DROPDOWNS -->\n"
+HERE = Path(__file__).parent
+ENV, LAMIN = ((HERE / f).read_text() for f in ("env_setup.md", "lamin_setup.md"))
+# A key takeaway card is itself a link, and a link nested in it breaks hydration of the whole page.
+LINK = re.compile(r"\{(?:cite[a-z:]*|term|ref|doc|download|numref|eq)\}`|\]\(|\]\[|://|@\w")
+CONTRIBUTORS = yaml.safe_load((BOOK / "myst.yml").read_text())["project"].get("contributors", [])
+NAMES = {c["id"]: c.get("name", c["id"]) for c in CONTRIBUTORS}
 
 
-def get_dropdowns_str(notebook_path: Path) -> list[str]:
-    """Puts together all the different dropdown strings into one big string."""
-    dropdowns_str = ""
-    dropdowns_str += _get_key_takeaways_str(notebook_path)
-    dropdowns_str += _get_env_setup_str(notebook_path)
-    dropdowns_str += _get_lamin_setup_str(notebook_path)
-    return dropdowns_str
+def html_id(label: str) -> str:
+    """The id MyST gives a label (myst-common createHtmlId)."""
+    s = re.sub(r"^(?=[0-9-])", "id-", re.sub(r"[^a-z0-9-]", "-", label.lower()))
+    return re.sub(r"-+", "-", s).strip("-")
 
 
-def insert_dropdowns_in_lines(
-    lines: list[str], index_title: int, notebook_path: Path
-) -> None:
-    r"""Inserts the dropdowns after the title.
-
-    Adds "<!-- END DROPDOWNS -->\n" so that we can call the python script multiple times without adding multiple dropdown.
-
-    Args:
-        lines: Lines of ``.md`` or ``.ipynb`` files
-        index_title: The index of the element in the list that contains the title
-        notebook_path: The path to our current notebook
-    """
-    if "\n" not in lines[index_title]:
-        lines[index_title] += "\n"
-
-    index_anchor_dropdown = _get_index_in_cell("<!-- END DROPDOWNS -->\n", lines)
-    if index_anchor_dropdown is not None:
-        del lines[index_title + 1 : index_anchor_dropdown]
-    else:
-        lines.insert(index_title + 1, "<!-- END DROPDOWNS -->\n")
-
-    lines.insert(index_title + 1, get_dropdowns_str(notebook_path))
+def frontmatter(lines: list[str]) -> tuple[int, dict]:
+    """The line after a leading --- block, and the block's YAML."""
+    if lines and lines[0].strip() == "---":
+        end = next((i for i, line in enumerate(lines[1:], 1) if line.strip() == "---"), 0)
+        if end:
+            return end + 1, yaml.safe_load("".join(lines[1:end])) or {}
+    return 0, {}
 
 
-def _get_lamin_setup_str(notebook_path: Path) -> str:
-    """Returns the lamin dropdown template if the filename isn’t blacklisted, otherwise returns an empty string."""
-    if notebook_path.stem not in black_list_files_lamin:
-        return md_lamin_setup
-    else:
+def takeaways(page: Path) -> str:
+    path = page.with_name(f"{page.stem}_keytakeaways.txt")
+    if not path.is_file():
         return ""
+    cards = {}
+    for block in re.split(r"\n\s*\n", path.read_text(encoding="utf-8-sig").strip()):
+        head, *lines = [line.strip() for line in block.strip().splitlines()]
+        number, _, label = head.partition(":")
+        if any(LINK.search(line) for line in lines):
+            raise ValueError(f"{path}: key takeaway {number} contains a link, citation or cross reference")
+        link = html_id(label or f"{page.parent.name}-{page.stem}-key-takeaway-{number}")
+        cards[int(number)] = f":::{{card}}\n:link: #{link}\n" + "\n".join(lines) + "\n:::\n\n"
+    return "```{dropdown} Key takeaways\n:open:\n\n" + "".join(cards[k] for k in sorted(cards)) + "```\n"
 
 
-def _get_env_setup_str(notebook_path: Path) -> str:
-    """Returns the template of the env dropdown string if the name of the file is not contained in the blacklist.
-
-    Otherwise, an empty string is returned. If there is no specific yml for the notebook, the yml section file is used.
-    """
-    if notebook_path.stem not in black_list_files_yml:
-        nb_path_folder = notebook_path.parent
-        yml_file = f"{notebook_path.stem}.yml"
-
-        # replace notebook yml with section yml if yml_file doesn't exist
-        if not (Path(nb_path_folder) / yml_file).is_file():
-            yml_file = str(nb_path_folder).split("/")[-1] + ".yml"
-
-        return md_env_setup.replace("?yml_file_path?", yml_file)
-    else:
-        return ""
+def generated(page: Path, fm: dict, code: str) -> str:
+    out = ""
+    if fm.get("reviewers"):
+        names = ", ".join(NAMES.get(r, r) if isinstance(r, str) else r.get("name", "") for r in fm["reviewers"])
+        out += f":::{{div}}\n:class: guide-reviewers\nReviewed by {names}\n:::\n"
+    out += takeaways(page)
+    if page.suffix == ".ipynb":
+        envs = [page.with_suffix(".yml"), page.parent / f"{page.parent.name}.yml"]
+        env = next((e for e in envs if e.is_file()), None)
+        out += ENV.replace("?yml_file_path?", env.name) if env else ""
+        out += LAMIN if "lamindb" in code else ""
+    return out
 
 
-def _get_key_takeaways_str(notebook_path: Path) -> str:
-    """Returns the key takeaways dropdown string if a <notebook-name>_keytakeaways.txt file exists, otherwise an empty string."""
-    keytakeaways_path = notebook_path.parent / f"{notebook_path.stem}_keytakeaways.txt"
-
-    if not keytakeaways_path.is_file():
-        return ""
-    else:
-        keytakeaways_cur = Key_takeaways(keytakeaways_path)
-        return keytakeaways_cur.get_key_takeaway_dropdown_str()
-
-
-def insert_to_ipynb(notebook_path: Path, n_cells: int) -> None:
-    """Inserts the dropdowns to ipynb-files.
-
-    The function tries to find the title in the first n_cells. If there is a title, it then inserts the dropdown templates after the title and writes the new .ipynb file. Otherwise, the function skips this notebook and does nothing.
-
-    Args:
-        notebook_path: The path to the current notebook
-        n_cells: The number of the first ``n`` cells the function should check to find the title before it breaks
-    """
-    try:
-        with open(notebook_path, encoding="utf-8") as f:
-            nb = json.load(f)
-    except json.JSONDecodeError as e:
-        raise json.JSONDecodeError(
-            f"Error loading {notebook_path}: {e.msg}", e.doc, e.pos
-        ) from e
-
-    if nb is None:
-        raise ValueError(f"Notebook {notebook_path} is empty or malformed.")
-
-    n_cells_checked = 0
-    for cell in nb["cells"]:
-        if cell["cell_type"] == "markdown":
-            source_is_str = isinstance(cell["source"], str)
-            lines = (
-                cell["source"].splitlines(keepends=True)
-                if source_is_str
-                else cell["source"]
-            )
-
-            index_title = next(
-                (index for index, line in enumerate(lines) if line.startswith("# ")),
-                None,
-            )
-            if index_title is not None:
-                insert_dropdowns_in_lines(lines, index_title, notebook_path)
-                cell["source"] = "".join(lines) if source_is_str else lines
-
-                with open(notebook_path, "w", encoding="utf-8") as f:
-                    json.dump(nb, f, indent=1, ensure_ascii=False)
-                    f.write("\n")
-
-                return
-
-        n_cells_checked += 1
-
-        if n_cells_checked >= n_cells:
-            return
-
-
-def insert_to_md(md_path: Path, n_lines: int) -> None:
-    """Inserts the dropdowns to md-files.
-
-    The function tries to find the title in the first n_lines. If there is a title, it then inserts the dropdown templates after the title and writes the new .md file. Otherwise, the function skips this notebook and does nothing.
-
-    Args:
-        notebook_path: The path to the current notebook
-        n_lines: The number of the first ``n`` lines the function should check to find the title before it stops
-    """
-    try:
-        with open(md_path, encoding="utf-8") as f:
-            content = f.readlines()
-    except FileNotFoundError as e:
-        raise FileNotFoundError(f"File not found: {md_path}") from e
-
-    if not content:
-        raise RuntimeError(f"Markdown file {md_path} is empty.")
-
-    n_lines_checked = 0
-    for line_number, line in enumerate(content):
-        if line.startswith("# "):
-            index_title = line_number
-            insert_dropdowns_in_lines(content, index_title, md_path)
-
-            with open(md_path, "w", encoding="utf-8") as f:
-                f.writelines(content)
-
-            return
-
-        n_lines_checked += 1
-        if n_lines_checked >= n_lines:
-            return
-
-
-def _get_index_in_cell(str_anchor: str, cell_content: Sequence[str]) -> int | None:
-    """Returns the index of a specific anchor in a list of strings."""
-    if str_anchor in cell_content:
-        return cell_content.index(str_anchor)
-    elif str_anchor.strip() in cell_content:
-        return cell_content.index(str_anchor.strip())
-    else:
+def insert(lines: list[str], block: str) -> list[str] | None:
+    """The lines with the block after the title, or None if they have no title."""
+    start, _ = frontmatter(lines)
+    title = next((i for i in range(start, len(lines)) if lines[i].startswith("# ")), None)
+    if title is None:
         return None
+    rest = lines[title + 1 :]
+    end = next((i for i, line in enumerate(rest) if line.strip() == ANCHOR.strip()), None)
+    if end is None and not block:
+        return lines
+    head = [*lines[:title], lines[title].rstrip("\n") + "\n"]
+    return [*head, block, ANCHOR, *(rest if end is None else rest[end + 1 :])]
 
 
-def main():
-    """Only inserts dropdowns to .ipynb- and .md-files that are in direct subfolders of "jupyter-book" and not in black_list_directories."""
-    # creates the list of relevant notebooks
-    notebooks_ipynb = []
-    notebooks_md = []
-    for subdir in Path("jupyter-book").iterdir():
-        if subdir.is_dir() and all(
-            excluded not in str(subdir) for excluded in black_list_directories
-        ):
-            notebooks_ipynb.extend(subdir.glob("*.ipynb"))
-            notebooks_md.extend(subdir.glob("*.md"))
-
-    # insert dropdowns to notebooks
-    for notebook in notebooks_ipynb:
-        insert_to_ipynb(notebook, n_cells=5)
-
-    for notebook in notebooks_md:
-        insert_to_md(notebook, n_lines=100)
-
-
-if __name__ == "__main__":
-    main()
+for section in sorted(p for p in BOOK.iterdir() if p.is_dir() and not p.name.startswith("_")):
+    for nb in sorted(section.glob("*.ipynb")):
+        data = json.loads(nb.read_text(encoding="utf-8"))
+        cells = [(c, "".join(c["source"])) for c in data["cells"]]
+        markdown = [(c, text) for c, text in cells[:5] if c["cell_type"] == "markdown"]
+        first, first_text = cells[0] if cells else ({}, "")
+        fm = frontmatter(first_text.splitlines(keepends=True))[1] if first.get("cell_type") == "markdown" else {}
+        code = "".join(text for c, text in cells if c["cell_type"] == "code")
+        block = generated(nb, fm, code)
+        for cell, text in markdown:
+            new = insert(text.splitlines(keepends=True), block)
+            if new is not None:
+                if "".join(new) != text:
+                    cell["source"] = new
+                    nb.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+                break
+    for page in sorted(section.glob("*.md")):
+        text = page.read_text(encoding="utf-8")
+        lines = text.splitlines(keepends=True)
+        new = insert(lines, generated(page, frontmatter(lines)[1], ""))
+        if new and "".join(new) != text:
+            page.write_text("".join(new), encoding="utf-8")

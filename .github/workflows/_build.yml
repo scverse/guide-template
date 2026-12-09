@@ -23,22 +23,29 @@ on:
 jobs:
   html:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
+      # guide-template's Makefile and scripts, at the tag the guide calls (in guide-template itself, at the commit under test)
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ github.repository == job.workflow_repository && github.sha || job.workflow_sha }}
+          path: .guide-template
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - run: |
-          pip install uv
-          uv pip install --system "jupyter-book==2.1.7" jupytext beautifulsoup4 pyyaml
-      - run: make dropdown
-      - run: make build
+      - run: pip install uv && uv pip install --system -r .guide-template/requirements.txt
+      - run: make -f .guide-template/Makefile dropdown build
         env:
           BASE_URL: ${{ inputs.base_url }}
       # .md version of every page, llms.txt, llms-full.txt and recommendations.json.
       # Fails when a figure has no description.
       - if: inputs.site_url != ''
-        run: python3 scripts/ci/agent_files.py jupyter-book/_build/html jupyter-book "${{ inputs.site_url }}"
+        run: python3 .guide-template/scripts/ci/agent_files.py jupyter-book/_build/html jupyter-book "$SITE_URL"
+        env:
+          SITE_URL: ${{ inputs.site_url }}
       - uses: actions/upload-artifact@v7
         with:
           name: book-html
@@ -52,19 +59,21 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ github.repository == job.workflow_repository && github.sha || job.workflow_sha }}
+          path: .guide-template
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - run: |
-          pip install uv
-          uv pip install --system "jupyter-book==2.1.7" jupytext beautifulsoup4 pyyaml
+      - run: pip install uv && uv pip install --system -r .guide-template/requirements.txt
       - run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends imagemagick librsvg2-bin latexmk \
             texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended \
             texlive-plain-generic texlive-xetex texlive-extra-utils fonts-dejavu-core
-      - run: make dropdown
-      - run: make pdf
+      - run: make -f .guide-template/Makefile dropdown pdf
       - uses: actions/upload-artifact@v7
         with:
           name: book-pdf
@@ -73,4 +82,5 @@ jobs:
       - if: inputs.release_tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ inputs.release_tag }}" jupyter-book/exports/book.pdf --clobber
+          TAG: ${{ inputs.release_tag }}
+        run: gh release upload "$TAG" jupyter-book/exports/book.pdf --clobber

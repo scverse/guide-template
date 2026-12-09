@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 BOOK = Path("jupyter-book")
-# ponytail: the template chapter loads a placeholder lamin instance, so CI skips it.
+# The template chapter loads a placeholder lamin instance, so CI skips it.
 SKIP_DIRS = {"_build", "_static", "_templates", "template"}
 
 
@@ -31,7 +31,7 @@ def chapters(book: Path = BOOK) -> list[dict[str, str]]:
 
 
 def changed(paths: list[str], book: Path = BOOK) -> list[dict[str, str]]:
-    # ponytail: any change in a section folder reruns all its chapters; per-file mapping if sections get slow.
+    # Any change in a section folder reruns all its chapters.
     dirs = {str(Path(p).parent) for p in paths if Path(p).parent.parent == book}
     return [c for c in chapters(book) if str(Path(c["notebook"]).parent) in dirs]
 

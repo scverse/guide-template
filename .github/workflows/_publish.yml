@@ -1,6 +1,6 @@
-# Reusable: publish to the gh-pages branch. Pushes to main replace the site; pull requests
-# from this repository get a preview under _preview/<number>/ and a comment with the link,
-# which is removed when the pull request closes.
+# Reusable: build and publish to the gh-pages branch. Pushes to main replace the site; pull
+# requests build too, and those from this repository get a preview under _preview/<number>/
+# and a comment with the link, which is removed when the pull request closes.
 name: publish
 
 on:
@@ -8,8 +8,10 @@ on:
 
 jobs:
   vars:
-    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.action != 'closed')
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
+    permissions:
+      pages: read
     outputs:
       base_url: ${{ steps.v.outputs.base_url }}
       folder: ${{ steps.v.outputs.folder }}
@@ -22,11 +24,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$PR" ]; then folder="_preview/$PR"; else folder="."; fi
-          base="/$REPO"; [ "$folder" != "." ] && base="$base/$folder"
+          base="/$REPO"; [ "$folder" = "." ] || base="$base/$folder"
+          # The Pages host, e.g. scverse.org, or the default one before Pages is set up.
+          host=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null) \
+            && host=${host#*://} && host=${host%%/*} || host="$GITHUB_REPOSITORY_OWNER.github.io"
           echo "folder=$folder" >> "$GITHUB_OUTPUT"
           echo "base_url=$base" >> "$GITHUB_OUTPUT"
-          host=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null | sed -E 's#^https?://([^/]+).*#\1#' || true)
-          [ -n "$host" ] || host="${GITHUB_REPOSITORY_OWNER}.github.io"  # before Pages is set up
           echo "site_url=https://$host$base" >> "$GITHUB_OUTPUT"
 
   build:
@@ -42,6 +45,7 @@ jobs:
 
   deploy:
     needs: [vars, build]
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -63,12 +67,11 @@ jobs:
       - if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-          BASE: ${{ needs.vars.outputs.base_url }}
+          PR: ${{ github.event.pull_request.number }}
+          URL: ${{ needs.vars.outputs.site_url }}/
         run: |
-          host=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url | sed -E 's#^https?://([^/]+).*#\1#')
-          URL="https://$host$BASE/"
-          gh pr comment "${{ github.event.pull_request.number }}" --repo "$GITHUB_REPOSITORY" \
-            --edit-last --create-if-none --body "Preview of this pull request: $URL"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none \
+            --body "Preview of this pull request: $URL"
 
   remove-preview:
     if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
@@ -82,6 +85,8 @@ jobs:
       - env:
           PR: ${{ github.event.pull_request.number }}
         run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
           git rm -r -q --ignore-unmatch "_preview/$PR"
-          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Remove preview $PR" || exit 0
-          git push
+          git commit -m "Remove preview $PR" || exit 0
+          git push || { git pull --rebase && git push; }  # another deploy may have pushed first

@@ -1,21 +1,24 @@
-JUPYTER_BOOK_DIR = jupyter-book
-JUPYTER_KERNEL := python3
+# Run from the guide root. CI runs guide-template's own copy with `make -f .guide-template/Makefile`.
+T := $(dir $(lastword $(MAKEFILE_LIST)))
+BOOK := jupyter-book
+
+.PHONY: serve build dropdown clean pdf preview-brand
 
 serve:
-	cd $(JUPYTER_BOOK_DIR) && jupyter book start
+	cd $(BOOK) && jupyter book start
 
 build:
-	cd $(JUPYTER_BOOK_DIR) && jupyter book build --html
+	cd $(BOOK) && jupyter book build --html
 
 dropdown:
-	python3 scripts/dropdowns/insert_dropdowns.py
+	python3 $(T)scripts/dropdowns/insert_dropdowns.py
 
 clean:
-	cd $(JUPYTER_BOOK_DIR) && jupyter book clean --all
+	cd $(BOOK) && jupyter book clean --all
 
 pdf:
-	python3 scripts/prebuild/pdf_toc.py
-	cd $(JUPYTER_BOOK_DIR) && jupyter book build --pdf
+	python3 $(T)scripts/prebuild/pdf_toc.py
+	cd $(BOOK) && jupyter book build --pdf
 
 preview-brand:
-	scripts/dev/preview_brand.sh
+	$(T)scripts/dev/preview_brand.sh

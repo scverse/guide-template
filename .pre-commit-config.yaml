@@ -16,9 +16,12 @@ repos:
       - id: ruff-check
         args: [--fix, --exit-non-zero-on-fix, --unsafe-fixes]
       - id: ruff-format
-        exclude: |
-          (?x)^(
-              .mypy_cache|
-              .pytest_cache|
-              dist
-          )$
+  - repo: local
+    hooks:
+      - id: self-checks
+        name: script self-checks (--demo)
+        entry: sh -c 'python3 scripts/ci/agent_files.py --demo && python3 scripts/ci/list_chapters.py --demo'
+        language: python
+        additional_dependencies: [pyyaml]
+        files: ^scripts/ci/
+        pass_filenames: false

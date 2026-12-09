@@ -33,6 +33,7 @@ project:
     - preprocessing/normalization.bib
     - analysis/hit_calling.bib
     - template/template.bib
+  # A `references` list here replaces the brand's links to other docs (brand/scverse.yml), so copy those too.
   exports:
     - format: pdf
       template: _templates/pdf

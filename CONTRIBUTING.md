@@ -18,44 +18,35 @@ Whatever proposal you have: Just open an issue and let's get in touch!
 [![Open an Issue](https://img.shields.io/badge/Open%20Issue-blue?logo=github)](https://github.com/scverse/GUIDE_SLUG/issues/new?title=Your+Issue+Title&body=Describe+your+issue+here)
 
 To contribute changes, fork the repository or create a branch and open a pull request against `main`.
-Every pull request runs CI and builds the book, and nothing is published before it is merged.
+Every pull request runs CI and builds the book.
+Pull requests from branches of this repository also get a preview of the book, linked in a comment.
 
 ## Book architecture
 
 The `jupyter-book` folder contains the source content and configuration for the book.
-In addition to several configuration files, all chapters are grouped into their respective section folders — for example, the `conditions` folder.
+In addition to several configuration files, all chapters are grouped into their respective section folders, for example the `preprocessing` folder.
 Each section contains the relevant notebooks along with their [associated files](#essential-files-for-every-chapter).
 
 Here’s an example of the folder layout:
 
 ```bash
-├── conditions
-│   ├── compositional_keytakeaways.txt
-│   ├── compositional.bib
-│   ├── compositional.ipynb
-│   ├── compositional.yml
-│   ├── differential_gene_expression_keytakeaways.txt
-│   ├── differential_gene_expression.bib
-│   ├── differential_gene_expression.ipynb
-│   ├── differential_gene_expression.yml
-│   ├── gsea_pathway_keytakeaways.txt
-│   └── ...
+├── preprocessing
+│   ├── index.md
+│   ├── preprocessing.yml
+│   ├── quality_control.bib
+│   ├── quality_control.ipynb
+│   ├── quality_control_keytakeaways.txt
+│   ├── quality_control_recommendations.yml
+│   └── ...
 ├── ...
 ├── myst.yml
-├── acknowledgements.md
-├── CHANGELOG.md
 ├── glossary.md
-├── outlook.md
-├── preamble.md
 ├── _static
-│   ├── book.css
-│   ├── book.js
-│   ├── favicon.ico
-│   ├── images
-│   │   ├── conditions
-│   │   │   ├── compositional.jpg
-│   │   │   └── differential_gene_expression.jpg
-│   │   └── ...
+│   ├── custom.css
+│   └── images
+│       ├── preprocessing
+│       │   └── quality_control.svg
+│       └── ...
 ```
 
 A chapter only appears in the book once it is listed under `toc` in `jupyter-book/myst.yml`, and its `.bib` file has to be added to the `bibliography` list there.
@@ -63,21 +54,14 @@ A page's URL follows its file path, not its position in the `toc`, so move chapt
 
 ## Building the book
 
-The book is built with Jupyter Book 2, jupytext and beautifulsoup4, which the [`environment.yml`](/environment.yml) in the root of the repository installs.
-
-Run the following command to create the environment to build the book.
-
-```bash
-conda env create -f environment.yml
-```
-
-Building the book is then as simple as:
+The book is built with Jupyter Book 2, at the version pinned in [`requirements.txt`](/requirements.txt).
+Install it and build the complete book with:
 
 ```bash
-make build
+pip install -r requirements.txt
+make dropdown build
 ```
 
-which will build the complete book.
 `make serve` starts a local preview that rebuilds on changes.
 This does not execute any notebooks and any updated chapters must be updated in a separate step.
 
@@ -93,8 +77,8 @@ All chapters are available as Jupyter Notebooks and end-to-end executable.
 The diverse requirements of tools for the chapters do not allow it for us to provide a single environment that can build all chapters.
 Hence, we decided to provide minimal Conda environments per chapter.
 These can be found in the respective folders.
-Chapters of a section may share one environment named after the section folder, e.g. `chromatin_accessibility/chromatin_accessibility.yml`, which the environment dropdown then shows for all of them.
-Every environment file has to be added to `.github/workflows/build_environments.yml`, so that CI checks that it can be created.
+Chapters of a section may share one environment named after the section folder, e.g. `preprocessing/preprocessing.yml`, which the environment dropdown then shows for all of them.
+CI finds every environment file and checks that it can be created.
 Use the latest Python release, pin the main packages, and only use pip packages that ship wheels for that Python version, since CI creates the environments on runners that cannot compile them.
 
 > [!NOTE]
@@ -106,7 +90,7 @@ Use the latest Python release, pin the main packages, and only use pip packages 
 >
 > Now you can execute all cells in the notebook.
 
-CI never executes notebooks, so execute every changed chapter in its environment and commit the outputs.
+CI executes the chapters a pull request changes, but the book shows the outputs saved in the notebooks, so execute every changed chapter in its environment and commit the outputs.
 To execute a chapter without opening Jupyter, run `jupyter nbconvert --to notebook --execute --inplace CHAPTER-NAME.ipynb`, since `ln.track()` reads the notebook path from that command.
 
 ## Style guide for contributors
@@ -131,7 +115,8 @@ Finally, the `_keytakeaways.txt` file summarizes the chapter’s main ideas, fol
 
 Each `.ipynb` notebook should follow this standard structure:
 
-0. ✍️ **Authors and Reviewers**: At the top of the notebook, list the authors and reviewers by id. Define each person once under `contributors` in `jupyter-book/myst.yml`, with their name, GitHub handle and ORCID, and the theme shows them under the chapter title:
+0. ✍️ **Authors and Reviewers**: At the top of the notebook, list the authors and reviewers by id. Define each person once under `contributors` in `jupyter-book/myst.yml`, with their name, GitHub handle and ORCID.
+   The theme shows the authors under the chapter title, and `make dropdown` adds a line naming the reviewers:
 
 ```markdown
 ---
@@ -151,7 +136,7 @@ reviewers:
 3. 📖 **Main Content**
 4. 🔗 **See Also** _(Dropdown)_
 5. ❓ **Quiz / Flashcards**
-   The references and the contributors are rendered by the theme at the end of every page.
+   The theme renders the references at the end of every page.
    Do not add a `## References` heading or a `{bibliography}` directive yourself, or the page ends up with two references sections.
 
 All dropdowns immediately following the title are automatically inserted if they meet the corresponding [requirements](#key-takeaways-environment-and-lamin-dropdown).
@@ -177,7 +162,7 @@ Every page is also published as Markdown (`<page>.md`), listed in `llms.txt` wit
 - Place each sentence on its own line to make reviewing easier.
 - Use dropdowns so that the reader is not overwhelmed by the content.
 - To reduce noise, we should aim to write clean code that avoids generating warnings, and also filter out any non-informative warnings at the start of the notebook.
-  - Filter the warnings with `warnings.filterwarnings` in a separate code cell before the imports and add the cell tag `remove-input` to it, as done in [`gsea_pathway.ipynb`](/jupyter-book/conditions/gsea_pathway.ipynb).
+  - Filter the warnings with `warnings.filterwarnings` in a separate code cell before the imports and add the cell tag `remove-input` to it, as done in the [template](/jupyter-book/template/template.ipynb).
 - Keep code cells free of comments and put explanations in the text.
   A short hint is fine if it makes the code noticeably quicker to understand.
 - In each chapter, link all used glossary terms with `` {term}`EXAMPLE TERM` ``.
@@ -199,8 +184,7 @@ Every page is also published as Markdown (`<page>.md`), listed in `llms.txt` wit
 
 ### Key takeaways, environment and lamin dropdown
 
-The environment and lamin dropdowns are inserted after the title of every chapter.
-If you don't want to have those dropdowns in your chapter, make sure to list your notebook in the blacklists of `scripts/dropdowns/insert_dropdowns.py` (`black_list_files_yml` or `black_list_files_lamin`).
+The environment dropdown is inserted after the title of every notebook that has an environment file (`<notebook>.yml` or `<section>.yml`), and the lamin dropdown after the title of every notebook whose code uses lamindb.
 A key takeaways dropdown is only inserted if a file called `<name-notebook>_keytakeaways.txt` is in the same directory as your notebook.
 This file has to contain the key takeaways in the following format:
 
@@ -243,8 +227,8 @@ Replace all `_` of the section or notebook name with `-`, and the card of the ke
 >
 > Admonitions and dropdowns (`{admonition}`, `{dropdown}`, `{seealso}`) can't be linked to at all right now, `:name:` included — it's a known upstream rendering bug, not a syntax mistake. Don't rely on linking to them until it's fixed upstream.
 
-Our CI workflow (`.github/workflows/build_book.yml`) will call `make dropdown` when building the book.
-For testing, you can insert the dropdowns locally by calling `make dropdown` before `make`.
+CI calls `make dropdown` when it builds the book.
+For testing, you can insert the dropdowns locally by calling `make dropdown` before `make build`.
 
 > [!WARNING]
 > Executing `make dropdown` locally will modify nearly all notebook files.
@@ -261,7 +245,6 @@ We acknowledge free hosting from [Lamin Labs](https://lamin.ai/).
 When making contributions that got merged, ask us to be added to the `scverse/GUIDE_SLUG` instance.
 Then, ensure that all used datasets are loaded directly from the instance.
 If you upload a new dataset to the instance, create a separate notebook for it and place it in the [`scripts`](/scripts/) folder.
-You can use the existing notebooks in the [`scripts`](/scripts/) folder as a guide.
 Finally, use `ln.track()` and `ln.finish()` while re-running the notebook to have the latest version in the instance as well.
 Start the notebook with `ln.connect("scverse/GUIDE_SLUG")` and `ln.track("<uid>")` in a cell tagged `hide-output`, using the uid that `ln.track()` prints on the first run.
 The [template](/jupyter-book/template/template.ipynb) shows the basic steps for tracking a notebook!
@@ -292,8 +275,7 @@ The [template](/jupyter-book/template/template.ipynb) shows the basic steps for 
 
 We encourage contributors to include figures.
 New illustrations must follow the visual style used in earlier chapters and use our existing icons where possible.
-To keep the book visually consistent, figures should follow the same topic-based color scheme as the book cover:
-RNA (blue), protein/CITE (red), chromatin/ATAC (yellow), AIRR (violet), and spatial (green).
+To keep the book visually consistent, give each data type or condition the same color in every figure.
 If you would like to create a new figure, let us know and we can provide access to the icon set and design resources.
 Set figure widths in percent (`:width: 100%`), because the PDF export shrinks or overflows widths given in pixels.
 
@@ -359,25 +341,3 @@ prek run --all-files
 
 If you try to commit changes, they are automatically checked for errors and adjusted if possible.
 Simply add these changes to your commit with `git add`.
-
-### Adding changelog entries (maintainers only)
-
-Before releasing a new version of the book, ensure all significant changes are documented in CHANGELOG.md.
-
-Group entries under the following subheadings:
-
-- _Added_ for new features/chapters.
-
-- _Changed_ for changes in existing functionality or content.
-
-- _Fixed_ for any bug fixes or typo corrections.
-
-- _Removed_ for content or features that have been deleted.
-
-In the `CHANGELOG.md`, add each relevant PR entries with contributor names and links to the PR.
-
-Each entry must include a brief description, a link to the PR, and the contributor's GitHub handle:
-
-```
-Update analysis workflow ([#34](https://github.com/scverse/GUIDE_SLUG/pull/34)) <sub>@seohyonkim</sub>
-```

@@ -36,19 +36,16 @@ _MULTIPLE_CHOICE_TEMPLATE = Template(
         </label><br>
         {% endfor %}
         <p id="feedback-{{ question_id }}" style="font-weight: bold;"></p>
-        <p class="mcq-answer-{{ question_id }}" style="display: none; font-weight: bold; color: {{ answer_color }};">
-            ✔ Correct Answer: {{ correct_answer }}
-        </p>
     </div>
 
     <script>
     function checkAnswer(element) {
         let feedback = document.getElementById(element.dataset.feedbackId);
         if (element.value === element.dataset.correct) {
-            feedback.innerHTML = "✅ Correct!";
+            feedback.textContent = "✅ Correct!";
             feedback.style.color = "#a8d480";
         } else {
-            feedback.innerHTML = "❌ Incorrect! " + element.dataset.explanation;
+            feedback.textContent = "❌ Incorrect! " + element.dataset.explanation;
             feedback.style.color = "#EE4B2B";
         }
     }
@@ -246,7 +243,6 @@ def multiple_choice_question(
     explanations: Mapping[str, str],
     bg_color: str = "#3965a3",
     text_color: str = "white",
-    answer_color: str = "red",
 ) -> None:
     """Interactive multiple choice question component for Jupyter notebooks.
 
@@ -258,20 +254,15 @@ def multiple_choice_question(
         explanations: Dict mapping incorrect options to explanation texts
         bg_color: Background color of question box
         text_color: Text color of questions and options
-        answer_color: Color of correct answer text
 
     Examples:
         >>> multiple_choice_question(
-            "q1",
-            "What is the capital of France?",
-            ["Paris", "London", "Berlin", "Madrid"],
-            "Paris",
-            {
-                "London": "London is the capital of the UK",
-                "Berlin": "Berlin is the capital of Germany",
-                "Madrid": "Madrid is the capital of Spain",
-            }
-        )
+        ...     "q1",
+        ...     "What is the capital of France?",
+        ...     ["Paris", "London"],
+        ...     "Paris",
+        ...     {"London": "London is the capital of the UK"},
+        ... )
     """
     html_code = _MULTIPLE_CHOICE_TEMPLATE.render(
         question_id=question_id,
@@ -281,7 +272,6 @@ def multiple_choice_question(
         explanations=explanations,
         bg_color=bg_color,
         text_color=text_color,
-        answer_color=answer_color,
         card_width=_CARD_WIDTH_PX,
     )
     _emit(question_id, html_code)

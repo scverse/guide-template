@@ -2,15 +2,23 @@
  * scverse brand for MyST guide books. Every guide pulls this file from a pinned tag of
  * scverse/guide-template, so a brand fix reaches all books with one tag bump.
  * Guides set only their accent (--guide-accent, --guide-accent-dark, --guide-highlight) in their own custom.css.
+ * Links and other text in the accent colour use --guide-accent-dark, for a contrast of at least 4.5:1 on white.
  *
  * The :root tokens are copied from scverse/scverse-doc (src/scverse_doc/theme/scverse/static/styles/_tokens.css),
  * which syncs them from the scverse website. Re-copy that block when the brand changes.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+/* Inter, the scverse website's typeface, under the SIL Open Font License (fonts/LICENSE.txt). */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/InterVariable.woff2") format("woff2");
+}
 
 :root {
-  /* BEGIN GENERATED BRAND TOKENS – DO NOT EDIT; regenerate with scripts/sync_upstream.py */
+  /* BEGIN BRAND TOKENS, copied from scverse-doc */
   --scverse-color-gradient-start: oklch(0.405 0.205 270);
   --scverse-color-gradient-end: oklch(0.799 0.108 236);
   --scverse-color-background: light-dark(
@@ -61,24 +69,11 @@
     color-mix(in oklch, #fff 90%, oklch(60% 0.02 245)),
     color-mix(in oklch, #000 64%, oklch(60% 0.02 245))
   );
-  /* END GENERATED BRAND TOKENS */
+  /* END BRAND TOKENS */
 
-  /* Derived: the brand gradient used for hero surfaces and the active-nav underline. */
-  --scverse-gradient: linear-gradient(
-    135deg,
-    var(--scverse-color-gradient-start),
-    var(--scverse-color-gradient-end)
-  );
-
-  /* Typography: Inter is the website's typeface, self-hosted alongside the theme. */
   --scverse-font-body:
     "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  --scverse-font-mono:
-    "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-
-  /* Shared component geometry. */
   --scverse-radius: 0.35rem;
-  --scverse-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 8%);
 }
 
 /* Defaults, overridden by each guide's custom.css. */
@@ -123,20 +118,24 @@ body::before {
 
 :root {
   color-scheme: light;
-  --myst-color-link: var(--guide-accent);
-  --myst-color-link-hover: var(--guide-accent-dark);
+  --myst-color-link: var(--guide-accent-dark);
+  --myst-color-link-hover: color-mix(
+    in oklch,
+    var(--guide-accent-dark) 75%,
+    black
+  );
   --myst-color-link-underline: color-mix(
     in oklch,
     var(--guide-accent) 45%,
     transparent
   );
-  --myst-color-active: var(--guide-accent);
+  --myst-color-active: var(--guide-accent-dark);
   --myst-color-active-bg: color-mix(
     in oklch,
     var(--guide-accent) 12%,
     transparent
   );
-  --myst-color-focus-ring: var(--guide-accent);
+  --myst-color-focus-ring: var(--guide-accent-dark);
 }
 
 /* The accents are too dark on a dark background, so dark mode uses the lighter highlight colour. */
@@ -363,12 +362,12 @@ summary code,
   animation: none;
 }
 
-/* Landing page hero, in the scverse gradient. */
+/* Landing page hero, in the scverse gradient. White text needs the dark accent. */
 .guide-hero {
   background: linear-gradient(
     135deg,
     var(--scverse-color-gradient-start),
-    var(--guide-accent)
+    var(--guide-accent-dark)
   );
   color: #fff;
   border-radius: var(--scverse-radius);

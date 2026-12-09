@@ -112,7 +112,7 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu 
 
 **Figure 1.**
 
-![Figure 1](https://scverse.org/guide-template/_public/quality_control-175f5b05f662ca73976927d940c751f8.svg)
+![Figure 1](https://scverse.org/guide-template/_public/quality_control-6f80134d339ffe710502141c337327a3.svg)
 
 Image description: Placeholder for a quality control figure: a dashed grey box with two crossing diagonal lines and the label "Figure placeholder" in the centre.
 
@@ -203,7 +203,7 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu 
 
 **Figure 1.**
 
-![Figure 1](https://scverse.org/guide-template/_public/normalization-9a08b7baec8e1cd2946fe912576d098a.svg)
+![Figure 1](https://scverse.org/guide-template/_public/normalization-d54a629c71e23a050544ea09ffe9f700.svg)
 
 Image description: Placeholder for a normalization figure: a dashed grey box with two crossing diagonal lines and the label "Figure placeholder" in the centre.
 
@@ -295,7 +295,7 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu 
 
 **Figure 1.**
 
-![Figure 1](https://scverse.org/guide-template/_public/hit_calling-910e80b697b19610c9212a2791f98729.svg)
+![Figure 1](https://scverse.org/guide-template/_public/hit_calling-679f68d2dc65b2153b80389570acf55e.svg)
 
 Image description: Placeholder for a hit calling figure: a dashed grey box with two crossing diagonal lines and the label "Figure placeholder" in the centre.
 
@@ -440,7 +440,7 @@ Screen readers and AI agents both read it, and the build fails if it is missing 
 
 **Figure 1.**
 
-![Figure 1](https://scverse.org/guide-template/_public/example-15efe68e010c6c667092a2778ee93fe0.png)
+![Figure 1](https://scverse.org/guide-template/_public/example-a124bc42774a16a3f1627d71f2cfb821.png)
 
 Image description: Diagram of how unique molecular identifiers (UMIs) remove PCR duplicates. Four RNA molecules get a UMI each, are amplified and sequenced, and deduplication collapses reads with the same UMI back to one per molecule. Two panels below show the errors this misses: a nucleotide substitution during amplification or sequencing changes a UMI, and a read can map to two genes in the reference genome.
 

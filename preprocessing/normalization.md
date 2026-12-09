@@ -65,7 +65,7 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu 
 
 **Figure 1.**
 
-![Figure 1](https://scverse.org/guide-template/_public/normalization-9a08b7baec8e1cd2946fe912576d098a.svg)
+![Figure 1](https://scverse.org/guide-template/_public/normalization-d54a629c71e23a050544ea09ffe9f700.svg)
 
 Image description: Placeholder for a normalization figure: a dashed grey box with two crossing diagonal lines and the label "Figure placeholder" in the centre.
 
